@@ -1,4 +1,4 @@
-[Project naming requirements (.NET)](Project naming requirements (.NET))
+## Project naming requirements (.NET) ##
 
 ***
 
