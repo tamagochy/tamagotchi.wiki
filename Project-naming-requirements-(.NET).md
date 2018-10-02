@@ -10,5 +10,5 @@
 
 ***
     В случае с микросервисом авторизации имя `_.csproj_` и `_.sln_` должен будет состоять из следующей конструкции: 
-`**Tamagotchi.Auth**` или `**Tamagotchi.API.Auth**`
+**Tamagotchi.Auth** или **Tamagotchi.API.Auth**
 Если в текущем `_.sln_` нужно будет добавить еще один `_.csproj_` , то имя должно быть следующим `**Tamagotchi.Auth.<SMTH>**`
