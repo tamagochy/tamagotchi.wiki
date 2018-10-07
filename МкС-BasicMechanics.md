@@ -46,9 +46,11 @@
 <tr><td>name</td><td>Поле передано в запросе</td><td>validation.Missing</td></tr>
 <tr><td>name</td><td>Значение не превышает 100 символов</td><td>validation.Incorrect</td></tr>
 </table>
+
 4. Выполняется проверка, что у пользователя нет еще одного питомца (Проверка не выполняется: [EC-Business](https://github.com/tamagochy/tamagotchi/wiki/%D0%9E%D0%B1%D1%89%D0%B8%D0%B5-%D0%BE%D1%88%D0%B8%D0%B1%D0%BA%D0%B8#ec-business) с code == business.PetAlreadyExist):
   * PETS.STATUS = ACTIVE или PETS.STATUS = SLEEP
-4. Создается новая сущность pet ([EC-Exception](https://github.com/tamagochy/tamagotchi/wiki/%D0%9E%D0%B1%D1%89%D0%B8%D0%B5-%D0%BE%D1%88%D0%B8%D0%B1%D0%BA%D0%B8#ec-exception)):
+
+5. Создается новая сущность pet ([EC-Exception](https://github.com/tamagochy/tamagotchi/wiki/%D0%9E%D0%B1%D1%89%D0%B8%D0%B5-%D0%BE%D1%88%D0%B8%D0%B1%D0%BA%D0%B8#ec-exception)):
 
 <table>
 <tr><th>Атрибут</th><th>Значение</th></tr>
@@ -63,10 +65,10 @@
 <tr><td>STATUS</td><td>ACTIVE</td></tr>
 </table>
 
-5. Случайным образом выбирается один из трех показателей (HEALTH, HUNGER, MOOD) и снижается до минимального показателя
-6. После чего сущность добавляется новый экземпляр в таблицу PETS
+6. Случайным образом выбирается один из трех показателей (HEALTH, HUNGER, MOOD) и снижается до минимального показателя
+7. После чего сущность добавляется новый экземпляр в таблицу PETS
 
-7. Формируется ответ вызывающей стороне c HTTP status 201:
+8. Формируется ответ вызывающей стороне c HTTP status 201:
 
 ```
 {
@@ -79,7 +81,7 @@
     }
 }
 ```
-8. Основной сценарий завершается
+9. Основной сценарий завершается
 
 
 ## feed
