@@ -90,7 +90,7 @@
 ### Основной сценарий
 1. Источник выполняет запрос.
 2. Выполняется проверка параметров запроса на соответствие протоколу ([EC-BadRequest](https://github.com/tamagochy/tamagotchi/wiki/%D0%9E%D0%B1%D1%89%D0%B8%D0%B5-%D0%BE%D1%88%D0%B8%D0%B1%D0%BA%D0%B8#ec-badrequest)).
-3. 
+3. Выполняется [повышение показателя PETS.HUNGER](https://github.com/tamagochy/tamagotchi/wiki/%D0%9C%D0%BA%D0%A1-BasicMechanics#%D0%9E%D0%B1%D1%89%D0%B5%D0%B5-%D0%BF%D0%BE%D0%B2%D0%B5%D0%B4%D0%B5%D0%BD%D0%B8%D0%B5-%D0%BF%D0%BE-%D0%BF%D0%BE%D0%B2%D1%8B%D1%88%D0%B5%D0%BD%D0%B8%D1%8E-%D0%BF%D0%BE%D0%BA%D0%B0%D0%B7%D0%B0%D1%82%D0%B5%D0%BB%D1%8F)
 
 ## sleep
 Назначение: Повысить показатель "Сон"
@@ -98,7 +98,7 @@
 ### Основной сценарий
 1. Источник выполняет запрос.
 2. Выполняется проверка параметров запроса на соответствие протоколу ([EC-BadRequest](https://github.com/tamagochy/tamagotchi/wiki/%D0%9E%D0%B1%D1%89%D0%B8%D0%B5-%D0%BE%D1%88%D0%B8%D0%B1%D0%BA%D0%B8#ec-badrequest)).
-3. 
+3. [повышение показателя PETS.REST](https://github.com/tamagochy/tamagotchi/wiki/%D0%9C%D0%BA%D0%A1-BasicMechanics#%D0%9E%D0%B1%D1%89%D0%B5%D0%B5-%D0%BF%D0%BE%D0%B2%D0%B5%D0%B4%D0%B5%D0%BD%D0%B8%D0%B5-%D0%BF%D0%BE-%D0%BF%D0%BE%D0%B2%D1%8B%D1%88%D0%B5%D0%BD%D0%B8%D1%8E-%D0%BF%D0%BE%D0%BA%D0%B0%D0%B7%D0%B0%D1%82%D0%B5%D0%BB%D1%8F)
 
 ## treat
 Назначение: Повысить показатель "Здоровье"
@@ -106,7 +106,7 @@
 ### Основной сценарий
 1. Источник выполняет запрос.
 2. Выполняется проверка параметров запроса на соответствие протоколу ([EC-BadRequest](https://github.com/tamagochy/tamagotchi/wiki/%D0%9E%D0%B1%D1%89%D0%B8%D0%B5-%D0%BE%D1%88%D0%B8%D0%B1%D0%BA%D0%B8#ec-badrequest)).
-3.
+3. [повышение показателя PETS.HEALTH](https://github.com/tamagochy/tamagotchi/wiki/%D0%9C%D0%BA%D0%A1-BasicMechanics#%D0%9E%D0%B1%D1%89%D0%B5%D0%B5-%D0%BF%D0%BE%D0%B2%D0%B5%D0%B4%D0%B5%D0%BD%D0%B8%D0%B5-%D0%BF%D0%BE-%D0%BF%D0%BE%D0%B2%D1%8B%D1%88%D0%B5%D0%BD%D0%B8%D1%8E-%D0%BF%D0%BE%D0%BA%D0%B0%D0%B7%D0%B0%D1%82%D0%B5%D0%BB%D1%8F)
 
 ## play
 Назначение: Повысить показатель "Досуг"
@@ -120,6 +120,8 @@
 <tr><td>action</td><td>Поле передано в запросе</td><td>validation.Missing</td></tr>
 <tr><td>action</td><td>Значение соответствует списку возможных значений из ACTIONS.CODE</td><td>validation.Incorrect</td></tr>
 </table>
+
+4. [повышение показателя PETS.MOOD](https://github.com/tamagochy/tamagotchi/wiki/%D0%9C%D0%BA%D0%A1-BasicMechanics#%D0%9E%D0%B1%D1%89%D0%B5%D0%B5-%D0%BF%D0%BE%D0%B2%D0%B5%D0%B4%D0%B5%D0%BD%D0%B8%D0%B5-%D0%BF%D0%BE-%D0%BF%D0%BE%D0%B2%D1%8B%D1%88%D0%B5%D0%BD%D0%B8%D1%8E-%D0%BF%D0%BE%D0%BA%D0%B0%D0%B7%D0%B0%D1%82%D0%B5%D0%BB%D1%8F)
 
 ## Общее поведение по повышению показателя
 1. Выполняется запрос [getCurrent](https://github.com/tamagochy/tamagotchi/wiki/%D0%9C%D0%BA%D0%A1-BasicMechanics#getcurrent)
