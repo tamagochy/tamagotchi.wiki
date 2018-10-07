@@ -121,8 +121,8 @@
 <tr><td>action</td><td>Значение соответствует списку возможных значений из ACTIONS.CODE</td><td>validation.Incorrect</td></tr>
 </table>
 
-## Обработка текущих показателей согласно расписанию дня
-1. Выполняется запрос [getCurrent](https://github.com/tamagochy/tamagotchi/wiki/%D0%9C%D0%BA%D0%A1-BasicMechanics/getcurrent)
+## Общее поведение по повышению показателя
+1. Выполняется запрос [getCurrent](https://github.com/tamagochy/tamagotchi/wiki/%D0%9C%D0%BA%D0%A1-BasicMechanics#getcurrent)
 2. Выполняется проверка, что питомец не спит (Проверка не выполняется: [EC-Business](https://github.com/tamagochy/tamagotchi/wiki/%D0%9E%D0%B1%D1%89%D0%B8%D0%B5-%D0%BE%D1%88%D0%B8%D0%B1%D0%BA%D0%B8#ec-business) с code == business.PetNotAvailable):
   * PETS.STATUS != SLEEP
 
@@ -136,10 +136,10 @@
     * Показатель PETS.MOOD снижается, если текущее время >= SCHEDULE_ITEMS.TIME где  SCHEDULE_ITEMS.IS_DECREASE_MOOD== TRUE
     * Показатель PETS.REST снижается, если текущее время >= SCHEDULE_ITEMS.TIME где  SCHEDULE_ITEMS.IS_DECREASE_REST== TRUE
     * Показатель PETS.HEALTH снижается с вероятностью 50%
-5. Выполняется проверка повышаемого показателя ((AC-2)[])
+5. Выполняется проверка повышаемого показателя ([AC-2](https://github.com/tamagochy/tamagotchi/wiki/%D0%9C%D0%BA%D0%A1-BasicMechanics#ac-2-%D0%9F%D0%BE%D0%B2%D1%8B%D1%88%D0%B0%D0%B5%D0%BC%D1%8B%D0%B9-%D0%BF%D0%BE%D0%BA%D0%B0%D0%B7%D0%B0%D1%82%D0%B5%D0%BB%D1%8C--100))
 6. Выполняется повышение выбранного показателя:
   * Если повышаемый показатель == PETS.MOOD, выполняются дополнительные проверки:
-    * в зависимости от ACTIONS.CODE показатель повышается на ACTIONS.VALUE ((AC-3)[]);
+    * в зависимости от ACTIONS.CODE показатель повышается на ACTIONS.VALUE ([AC-3](https://github.com/tamagochy/tamagotchi/wiki/%D0%9C%D0%BA%D0%A1-BasicMechanics#ac-3-%D0%A1%D1%83%D0%BC%D0%BC%D0%B0%D1%80%D0%BD%D1%8B%D0%B9-%D0%BF%D0%BE%D0%BA%D0%B0%D0%B7%D0%B0%D1%82%D0%B5%D0%BB%D1%8C-%D0%B1%D0%BE%D0%BB%D1%8C%D1%88%D0%B5-%D0%B2%D0%BE%D0%B7%D0%BC%D0%BE%D0%B6%D0%BD%D0%BE%D0%B3%D0%BE));
   * Если повышаемый показатель == PETS.HEALTH устанавливается 100;
   * Если повышаемый показатель == PETS.HUNGER, то показатель увеличивается на 25;
   * Если повышаемый показатель == PETS.REST устанавливается 100, а также обновляется статус у питомца PETS.STATUS = SLEEP 
