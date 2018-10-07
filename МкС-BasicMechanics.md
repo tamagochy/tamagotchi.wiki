@@ -10,6 +10,62 @@
 </table>
 
 # Описание методов в микросервисе
+## getCurrent
+Назначение: Получить информацию о питомце
+
+### Основной сценарий 
+1. Источник выполняет запрос.
+2. Выполняется проверка параметров запроса на соответствие протоколу ([EC-BadRequest](https://github.com/tamagochy/tamagotchi/wiki/%D0%9E%D0%B1%D1%89%D0%B8%D0%B5-%D0%BE%D1%88%D0%B8%D0%B1%D0%BA%D0%B8#ec-badrequest)).
+3. 
+
+## create
+Назначение: Создать нового питомца
+
+### Основной сценарий 
+1. Источник выполняет запрос.
+2. Выполняется проверка параметров запроса на соответствие протоколу ([EC-BadRequest](https://github.com/tamagochy/tamagotchi/wiki/%D0%9E%D0%B1%D1%89%D0%B8%D0%B5-%D0%BE%D1%88%D0%B8%D0%B1%D0%BA%D0%B8#ec-badrequest)).
+3. Выполняется валидация переданных значений в соответствии со следующими правилами ([EC-Validation](https://github.com/tamagochy/tamagotchi/wiki/%D0%9E%D0%B1%D1%89%D0%B8%D0%B5-%D0%BE%D1%88%D0%B8%D0%B1%D0%BA%D0%B8#ec-validation)):
+<table>
+<tr><th>Параметр</th><th>Описание проверки</th><th>Код ошибки</th></tr>
+<tr><td>name</td><td>Поле передано в запросе</td><td>validation.Missing</td></tr>
+<tr><td>name</td><td>Значение не превышает 100 символов</td><td>validation.Incorrect</td></tr>
+</table>
+
+4. Создается новая сущность pet ([EC-Exception](https://github.com/tamagochy/tamagotchi/wiki/%D0%9E%D0%B1%D1%89%D0%B8%D0%B5-%D0%BE%D1%88%D0%B8%D0%B1%D0%BA%D0%B8#ec-exception)):
+
+<table>
+<tr><th>Атрибут</th><th>Значение</th></tr>
+<tr><td>NAME</td><td>Значение request/name</td></tr>
+<tr><td>OWNER_ID</td><td>Значение jwt.payload.user_id</td></tr>
+<tr><td>HEALTH</td><td>100</td></tr>
+<tr><td>HUNGER</td><td>100</td></tr>
+<tr><td>REST</td><td>100</td></tr>
+<tr><td>MOOD</td><td>100</td></tr>
+<tr><td>CREATE_TIME</td><td>Текущая дата и время</td></tr>
+<tr><td>LAST_ACCESS_TIME</td><td>Текущая дата и время</td></tr>
+<tr><td>STATUS</td><td>ACTIVE</td></tr>
+</table>
+
+5. Случайным образом выбирается один из трех показателей (HEALTH, HUNGER, MOOD) и снижается до минимального показателя
+6. После чего сущность добавляется новый экземпляр в таблицу PETS
+
+7. Формируется ответ вызывающей стороне c HTTP status 201:
+
+```
+{
+    "data": {
+        "health": 100,
+        "hunger": 100,
+        "rest": 100,
+        "mood": 100,
+        "active": true
+    }
+}
+```
+
+8. Основной сценарий завершается
+
+
 ## feed
 Назначение: Повысить показатель "Еда"
 
@@ -44,8 +100,11 @@
 <table>
 <tr><th>Параметр</th><th>Описание проверки</th><th>Код ошибки</th></tr>
 <tr><td>action</td><td>Поле передано в запросе</td><td>validation.Missing</td></tr>
-<tr><td>action</td><td>Значение соответствует списку возможных значений из [ACTIONS.CODE](https://github.com/tamagochy/tamagotchi/wiki/%D0%9C%D0%BA%D0%A1-BasicMechanics/%D0%97%D0%B0%D0%BF%D0%BE%D0%BB%D0%BD%D0%B5%D0%BD%D0%B8%D0%B5-%D1%82%D0%B0%D0%B1%D0%BB%D0%B8%D1%86%D1%8B-actions)</td><td>validation.Incorrect</td></tr>
+<tr><td>action</td><td>Значение соответствует списку возможных значений из ACTIONS.CODE</td><td>validation.Incorrect</td></tr>
 </table>
+
+## Обработка текущих показателей согласно расписанию дня
+
 
 # Конфигурационные параметры
 ## Структура таблицы PETS 
@@ -62,6 +121,8 @@
 <tr><td>LAST_ACCESS_TIME</td><td>TIMESTAMP</td><td>NOT NULL</td></tr>
 <tr><td>STATUS</td><td>varchar(10)</td><td>NOT NULL</td></tr>
 </table>
+
+## Структура таблицы SCHEDULE_ITEMS
 
 ## Структура таблицы ACTIONS
 <table>
