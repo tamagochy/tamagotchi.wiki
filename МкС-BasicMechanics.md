@@ -24,7 +24,7 @@
 <tr><td>Транспортный протокол</td><td>HTTP</td></tr>
 <tr><td>Тип сервиса</td><td>REST</td></tr>
 <tr><td>Кодировка</td><td>UTF-8</td></tr>
-<tr><td>Статус</td><td>Разработка аналитики</td></tr>
+<tr><td>Статус</td><td>Ревью</td></tr>
 <tr><td>Версия</td><td>1.0</td></tr>
 </table>
 
