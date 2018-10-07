@@ -16,7 +16,23 @@
 ### Основной сценарий 
 1. Источник выполняет запрос.
 2. Выполняется проверка параметров запроса на соответствие протоколу ([EC-BadRequest](https://github.com/tamagochy/tamagotchi/wiki/%D0%9E%D0%B1%D1%89%D0%B8%D0%B5-%D0%BE%D1%88%D0%B8%D0%B1%D0%BA%D0%B8#ec-badrequest)).
-3. 
+3. Выполняется проверка, что текущий питомец существует (Проверка не выполняется: [EC-Business](https://github.com/tamagochy/tamagotchi/wiki/%D0%9E%D0%B1%D1%89%D0%B8%D0%B5-%D0%BE%D1%88%D0%B8%D0%B1%D0%BA%D0%B8#ec-business) с code == business.PetNotExists) 
+4. Выполняется проверка, что питомец доступен для ухода (Проверка не выполняется: [EC-Business](https://github.com/tamagochy/tamagotchi/wiki/%D0%9E%D0%B1%D1%89%D0%B8%D0%B5-%D0%BE%D1%88%D0%B8%D0%B1%D0%BA%D0%B8#ec-business) с code == business.PetNotFound):
+  * PETS.STATUS = ACTIVE
+5. Формируется ответ вызывающей стороне c HTTP status 200:
+
+```
+{
+    "data": {
+        "health": 100,
+        "hunger": 100,
+        "rest": 100,
+        "mood": 100,
+        "active": true
+    }
+}
+```
+6. Основной сценарий завершается
 
 ## create
 Назначение: Создать нового питомца
@@ -62,7 +78,6 @@
     }
 }
 ```
-
 8. Основной сценарий завершается
 
 
@@ -120,6 +135,14 @@
 <tr><td>CREATE_TIME</td><td>TIMESTAMP</td><td>NOT NULL</td></tr>
 <tr><td>LAST_ACCESS_TIME</td><td>TIMESTAMP</td><td>NOT NULL</td></tr>
 <tr><td>STATUS</td><td>varchar(10)</td><td>NOT NULL</td></tr>
+</table>
+
+### Список возможных значений STATUS
+<table>
+<tr><th>Статус</th><th>Описание</th></tr>
+<tr><td>ACTIVE</td><td>Питомец готов для ухода</td></tr>
+<tr><td>SLEEP</td><td>Питомец спит</td></tr>
+<tr><td>LEAVE</td><td>Питомец покинул пользователя</td></tr>
 </table>
 
 ## Структура таблицы SCHEDULE_ITEMS
