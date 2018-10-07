@@ -18,7 +18,7 @@
 2. Выполняется проверка параметров запроса на соответствие протоколу ([EC-BadRequest](https://github.com/tamagochy/tamagotchi/wiki/%D0%9E%D0%B1%D1%89%D0%B8%D0%B5-%D0%BE%D1%88%D0%B8%D0%B1%D0%BA%D0%B8#ec-badrequest)).
 3. Выполняется проверка, что текущий питомец существует (Проверка не выполняется: [EC-Business](https://github.com/tamagochy/tamagotchi/wiki/%D0%9E%D0%B1%D1%89%D0%B8%D0%B5-%D0%BE%D1%88%D0%B8%D0%B1%D0%BA%D0%B8#ec-business) с code == business.PetNotExists) 
 4. Выполняется проверка, что питомец доступен для ухода (Проверка не выполняется: [EC-Business](https://github.com/tamagochy/tamagotchi/wiki/%D0%9E%D0%B1%D1%89%D0%B8%D0%B5-%D0%BE%D1%88%D0%B8%D0%B1%D0%BA%D0%B8#ec-business) с code == business.PetNotFound):
-  * PETS.STATUS = ACTIVE
+  * PETS.STATUS = ACTIVE или PETS.STATUS = SLEEP
 5. Формируется ответ вызывающей стороне c HTTP status 200:
 
 ```
@@ -106,7 +106,7 @@
 ### Основной сценарий
 1. Источник выполняет запрос.
 2. Выполняется проверка параметров запроса на соответствие протоколу ([EC-BadRequest](https://github.com/tamagochy/tamagotchi/wiki/%D0%9E%D0%B1%D1%89%D0%B8%D0%B5-%D0%BE%D1%88%D0%B8%D0%B1%D0%BA%D0%B8#ec-badrequest)).
-3. 
+3.
 
 ## play
 Назначение: Повысить показатель "Досуг"
@@ -122,7 +122,58 @@
 </table>
 
 ## Обработка текущих показателей согласно расписанию дня
+1. Выполняется запрос [getCurrent](https://github.com/tamagochy/tamagotchi/wiki/%D0%9C%D0%BA%D0%A1-BasicMechanics/getcurrent)
+2. Выполняется проверка, что питомец не спит (Проверка не выполняется: [EC-Business](https://github.com/tamagochy/tamagotchi/wiki/%D0%9E%D0%B1%D1%89%D0%B8%D0%B5-%D0%BE%D1%88%D0%B8%D0%B1%D0%BA%D0%B8#ec-business) с code == business.PetNotAvailable):
+  * PETS.STATUS != SLEEP
 
+3. Выполняется проверка, что питомец не достиг критических показателей, чтобы покинуть пользователя ([AC-1](https://github.com/tamagochy/tamagotchi/wiki/%D0%9C%D0%BA%D0%A1-BasicMechanics#ac-1-%D0%9F%D0%B8%D1%82%D0%BE%D0%BC%D0%B5%D1%86-%D0%BF%D0%BE%D0%BA%D0%B8%D0%B4%D0%B0%D0%B5%D1%82-%D0%BF%D0%BE%D0%BB%D1%8C%D0%B7%D0%BE%D0%B2%D0%B0%D1%82%D0%B5%D0%BB%D1%8F))
+  * Текущее время - PETS.LAST_ACCESS_TIME  < 1 суток
+  * Один из показателей != 25 
+4. Выполняется обновление показателей:
+  * Обновляется статус у питомца PETS.STATUS = ACTIVE
+  * Снижаются показатели в соответствии с расписанием SCHEDULE_ITEMS:
+    * Показатель PETS.HUNGER снижается, если текущее время >= SCHEDULE_ITEMS.TIME где  SCHEDULE_ITEMS.IS_DECREASE_HUNGER == TRUE
+    * Показатель PETS.MOOD снижается, если текущее время >= SCHEDULE_ITEMS.TIME где  SCHEDULE_ITEMS.IS_DECREASE_MOOD== TRUE
+    * Показатель PETS.REST снижается, если текущее время >= SCHEDULE_ITEMS.TIME где  SCHEDULE_ITEMS.IS_DECREASE_REST== TRUE
+    * Показатель PETS.HEALTH снижается с вероятностью 50%
+5. Выполняется проверка повышаемого показателя ((AC-2)[])
+6. Выполняется повышение выбранного показателя:
+  * Если повышаемый показатель == PETS.MOOD, выполняются дополнительные проверки:
+    * в зависимости от ACTIONS.CODE показатель повышается на ACTIONS.VALUE ((AC-3)[]);
+  * Если повышаемый показатель == PETS.HEALTH устанавливается 100;
+  * Если повышаемый показатель == PETS.HUNGER, то показатель увеличивается на 25;
+  * Если повышаемый показатель == PETS.REST устанавливается 100, а также обновляется статус у питомца PETS.STATUS = SLEEP 
+7. В таблице PETS обновляется экземпляр, устанавливается PETS.LAST_ACCESS_TIME = Текущие дата и время
+8. Формируется ответ вызывающей стороне c HTTP status 200:
+
+```
+{
+    "data": {
+        "health": 100,
+        "hunger": 100,
+        "rest": 100,
+        "mood": 100,
+        "active": true
+    }
+}
+```
+9. Основной сценарий завершается
+
+
+
+## Альтернативные сценарии
+### AC-1: Питомец покидает пользователя
+1. В таблице PETS обновляется экземпляр, устанавливается PETS.STATUS = LEAVE
+2. Формируется ответ вызывающей стороне [EC-Business](https://github.com/tamagochy/tamagotchi/wiki/%D0%9E%D0%B1%D1%89%D0%B8%D0%B5-%D0%BE%D1%88%D0%B8%D0%B1%D0%BA%D0%B8#ec-business) с code == business.PetNotFound
+3. Сценарий завершается
+
+### AC-2: Повышаемый показатель == 100
+1. Формируется ответ вызывающей стороне [EC-Business](https://github.com/tamagochy/tamagotchi/wiki/%D0%9E%D0%B1%D1%89%D0%B8%D0%B5-%D0%BE%D1%88%D0%B8%D0%B1%D0%BA%D0%B8#ec-business) с code == business.IndicatorFull
+2. Сценарий завершается
+
+### AC-3: Суммарный показатель больше возможного
+1. Значение PETS.MOOD устанавливается = 100
+2. Продолжается основной сценарий
 
 # Конфигурационные параметры
 ## Структура таблицы PETS 
@@ -177,7 +228,7 @@
 <table>
 <tr><th>Название атрибута</th><th>Тип</th><th>Опции</th></tr>
 <tr><td>ID</td><td>BIGSERIAL</td><td>PRIMARY KEY</td></tr>
-<tr><td>CODE</td><td>varchar(20)</td><td>NOT NULL</td></tr>
+<tr><td>CODE</td><td>varchar(20)</td><td>PRIMARY KEY</td></tr>
 <tr><td>DESCRIPTION</td><td>varchar(100)</td><td>NOT NULL</td></tr>
 <tr><td>VALUE</td><td>int</td><td>NOT NULL</td></tr>
 </table>
