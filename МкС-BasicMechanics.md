@@ -123,6 +123,29 @@
 </table>
 
 ## Структура таблицы SCHEDULE_ITEMS
+<table>
+<tr><th>Название атрибута</th><th>Тип</th><th>Опции</th></tr>
+<tr><td>ID</td><td>BIGSERIAL</td><td>PRIMARY KEY</td></tr>
+<tr><td>TIME</td><td>TIME</td><td>NOT NULL</td></tr>
+<tr><td>DESCRIPTION</td><td>varchar(50)</td><td>NOT NULL</td></tr>
+<tr><td>IS_BEGINNING_OF_DAY</td><td>BOOLEAN</td><td>NOT NULL</td></tr>
+<tr><td>IS_DECREASE_HUNGER</td><td>BOOLEAN</td><td>NOT NULL</td></tr>
+<tr><td>IS_DECREASE_REST</td><td>BOOLEAN</td><td>NOT NULL</td></tr>
+<tr><td>IS_DECREASE_MOOD</td><td>BOOLEAN</td><td>NOT NULL</td></tr>
+</table>
+
+### Заполнение таблицы SCHEDULE_ITEMS
+<table>
+<tr><th>TIME</th><th>DESCRIPTION</th><th>IS_BEGINNING_OF_DAY</th><th>IS_DECREASE_HUNGER</th><th>IS_DECREASE_REST</th><th>IS_DECREASE_MOOD</th></tr>
+<tr><td>06:00:00</td><td>начало дня, персонаж просыпается</td><td>TRUE</td><td>FALSE</td><td>FALSE</td><td>FALSE</td></tr>
+<tr><td>09:00:00</td><td>первый приём пищи (завтрак)</td><td>FALSE</td><td>TRUE</td><td>FALSE</td><td>FALSE</td></tr>
+<tr><td>10:00:00</td><td>первое игровое занятие</td><td>FALSE</td><td>FALSE</td><td>FALSE</td><td>TRUE</td></tr>
+<tr><td>13:00:00</td><td>второй приём пищи (обед)</td><td>FALSE</td><td>TRUE</td><td>FALSE</td><td>FALSE</td></tr>
+<tr><td>17:00:00</td><td>третий приём пищи (полдник)</td><td>FALSE</td><td>TRUE</td><td>FALSE</td><td>FALSE</td></tr>
+<tr><td>18:00:00</td><td>второе игровое занятие</td><td>FALSE</td><td>FALSE</td><td>FALSE</td><td>TRUE</td></tr>
+<tr><td>20:00:00</td><td>четвёртый приём пищи (ужин)</td><td>FALSE</td><td>TRUE</td><td>FALSE</td><td>FALSE</td></tr>
+<tr><td>21:00:00</td><td>конец дня, персонаж отправляется на отдых</td><td>FALSE</td><td>FALSE</td><td>TRUE</td><td>FALSE</td></tr>
+</table>
 
 ## Структура таблицы ACTIONS
 <table>
