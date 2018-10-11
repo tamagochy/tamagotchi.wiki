@@ -1,20 +1,3 @@
-* [Общие сведения](https://github.com/tamagochy/tamagotchi/wiki/%D0%9C%D0%BA%D0%A1-BasicMechanics#%D0%9E%D0%B1%D1%89%D0%B8%D0%B5-%D1%81%D0%B2%D0%B5%D0%B4%D0%B5%D0%BD%D0%B8%D1%8F)
-* [Описание методов в микросервисе](https://github.com/tamagochy/tamagotchi/wiki/%D0%9C%D0%BA%D0%A1-BasicMechanics#%D0%9E%D0%BF%D0%B8%D1%81%D0%B0%D0%BD%D0%B8%D0%B5-%D0%BC%D0%B5%D1%82%D0%BE%D0%B4%D0%BE%D0%B2-%D0%B2-%D0%BC%D0%B8%D0%BA%D1%80%D0%BE%D1%81%D0%B5%D1%80%D0%B2%D0%B8%D1%81%D0%B5)
-  * [getcurrent](https://github.com/tamagochy/tamagotchi/wiki/%D0%9C%D0%BA%D0%A1-BasicMechanics#getcurrent)
-  * [create](https://github.com/tamagochy/tamagotchi/wiki/%D0%9C%D0%BA%D0%A1-BasicMechanics#create)
-  * [feed](https://github.com/tamagochy/tamagotchi/wiki/%D0%9C%D0%BA%D0%A1-BasicMechanics#feed)
-  * [sleep](https://github.com/tamagochy/tamagotchi/wiki/%D0%9C%D0%BA%D0%A1-BasicMechanics#sleep)
-  * [treat](https://github.com/tamagochy/tamagotchi/wiki/%D0%9C%D0%BA%D0%A1-BasicMechanics#treat)
-  * [play](https://github.com/tamagochy/tamagotchi/wiki/%D0%9C%D0%BA%D0%A1-BasicMechanics#play)
-  * [Общее поведение по повышению показателя](https://github.com/tamagochy/tamagotchi/wiki/%D0%9C%D0%BA%D0%A1-BasicMechanics#%D0%9E%D0%BF%D0%B8%D1%81%D0%B0%D0%BD%D0%B8%D0%B5-%D0%BC%D0%B5%D1%82%D0%BE%D0%B4%D0%BE%D0%B2-%D0%B2-%D0%BC%D0%B8%D0%BA%D1%80%D0%BE%D1%81%D0%B5%D1%80%D0%B2%D0%B8%D1%81%D0%B5)
-  * [Альтернативные сценарии](https://github.com/tamagochy/tamagotchi/wiki/%D0%9C%D0%BA%D0%A1-BasicMechanics#%D0%90%D0%BB%D1%8C%D1%82%D0%B5%D1%80%D0%BD%D0%B0%D1%82%D0%B8%D0%B2%D0%BD%D1%8B%D0%B5-%D1%81%D1%86%D0%B5%D0%BD%D0%B0%D1%80%D0%B8%D0%B8)
-    * [AC-1: Питомец покидает пользователя](https://github.com/tamagochy/tamagotchi/wiki/%D0%9C%D0%BA%D0%A1-BasicMechanics#ac-1-%D0%9F%D0%B8%D1%82%D0%BE%D0%BC%D0%B5%D1%86-%D0%BF%D0%BE%D0%BA%D0%B8%D0%B4%D0%B0%D0%B5%D1%82-%D0%BF%D0%BE%D0%BB%D1%8C%D0%B7%D0%BE%D0%B2%D0%B0%D1%82%D0%B5%D0%BB%D1%8F)
-    * [AC-2: Повышаемый показатель == 100](https://github.com/tamagochy/tamagotchi/wiki/%D0%9C%D0%BA%D0%A1-BasicMechanics#ac-2-%D0%9F%D0%BE%D0%B2%D1%8B%D1%88%D0%B0%D0%B5%D0%BC%D1%8B%D0%B9-%D0%BF%D0%BE%D0%BA%D0%B0%D0%B7%D0%B0%D1%82%D0%B5%D0%BB%D1%8C--100)
-    * [AC-3: Суммарный показатель больше возможного](https://github.com/tamagochy/tamagotchi/wiki/%D0%9C%D0%BA%D0%A1-BasicMechanics#ac-3-%D0%A1%D1%83%D0%BC%D0%BC%D0%B0%D1%80%D0%BD%D1%8B%D0%B9-%D0%BF%D0%BE%D0%BA%D0%B0%D0%B7%D0%B0%D1%82%D0%B5%D0%BB%D1%8C-%D0%B1%D0%BE%D0%BB%D1%8C%D1%88%D0%B5-%D0%B2%D0%BE%D0%B7%D0%BC%D0%BE%D0%B6%D0%BD%D0%BE%D0%B3%D0%BE)
-* [Конфигурационные параметры](https://github.com/tamagochy/tamagotchi/wiki/%D0%9C%D0%BA%D0%A1-BasicMechanics#%D0%9A%D0%BE%D0%BD%D1%84%D0%B8%D0%B3%D1%83%D1%80%D0%B0%D1%86%D0%B8%D0%BE%D0%BD%D0%BD%D1%8B%D0%B5-%D0%BF%D0%B0%D1%80%D0%B0%D0%BC%D0%B5%D1%82%D1%80%D1%8B)
-  * [Структура таблицы PETS](https://github.com/tamagochy/tamagotchi/wiki/%D0%9C%D0%BA%D0%A1-BasicMechanics#%D0%A1%D1%82%D1%80%D1%83%D0%BA%D1%82%D1%83%D1%80%D0%B0-%D1%82%D0%B0%D0%B1%D0%BB%D0%B8%D1%86%D1%8B-pets)
-  * [Структура таблицы SCHEDULE_ITEMS](https://github.com/tamagochy/tamagotchi/wiki/%D0%9C%D0%BA%D0%A1-BasicMechanics#%D0%A1%D1%82%D1%80%D1%83%D0%BA%D1%82%D1%83%D1%80%D0%B0-%D1%82%D0%B0%D0%B1%D0%BB%D0%B8%D1%86%D1%8B-schedule_items)
-  * [Структура таблицы ACTIONS](https://github.com/tamagochy/tamagotchi/wiki/%D0%9C%D0%BA%D0%A1-BasicMechanics#%D0%A1%D1%82%D1%80%D1%83%D0%BA%D1%82%D1%83%D1%80%D0%B0-%D1%82%D0%B0%D0%B1%D0%BB%D0%B8%D1%86%D1%8B-actions)
 
 # Общие сведения
 <table>
@@ -97,6 +80,7 @@
 * PETS.HUNGER повышается на 25;
 * PETS.LAST_HUNGER_INCREASE_TIME устанавливается текущее время;
 7. Формируется ответ вызывающей стороне c HTTP status 200 ([Алгоритм формирования ответа](https://github.com/tamagochy/tamagotchi/wiki/%D0%9C%D0%BA%D0%A1-BasicMechanics#%D0%A4%D0%BE%D1%80%D0%BC%D0%B8%D1%80%D0%BE%D0%B2%D0%B0%D0%BD%D0%B8%D0%B5-%D0%BE%D1%82%D0%B2%D0%B5%D1%82%D0%B0-%D0%BE-%D1%81%D0%BE%D1%81%D1%82%D0%BE%D1%8F%D0%BD%D0%B8%D0%B8-%D0%BF%D0%B8%D1%82%D0%BE%D0%BC%D1%86%D0%B0))
+8. Основной сценарий завершается
 
 ## sleep
 Назначение: Повысить показатель "Сон"
@@ -113,6 +97,7 @@
 * PETS.LAST_REST_INCREASE_TIME устанавливается текущее время;
 * PETS.STATUS устанавливается SLEEP;
 7. Формируется ответ вызывающей стороне c HTTP status 200 ([Алгоритм формирования ответа](https://github.com/tamagochy/tamagotchi/wiki/%D0%9C%D0%BA%D0%A1-BasicMechanics#%D0%A4%D0%BE%D1%80%D0%BC%D0%B8%D1%80%D0%BE%D0%B2%D0%B0%D0%BD%D0%B8%D0%B5-%D0%BE%D1%82%D0%B2%D0%B5%D1%82%D0%B0-%D0%BE-%D1%81%D0%BE%D1%81%D1%82%D0%BE%D1%8F%D0%BD%D0%B8%D0%B8-%D0%BF%D0%B8%D1%82%D0%BE%D0%BC%D1%86%D0%B0))
+8. Основной сценарий завершается
 
 ## treat
 Назначение: Повысить показатель "Здоровье"
@@ -128,6 +113,7 @@
 * PETS.HEALTH устанавливается 100;
 * PETS.LAST_HEALTH_INCREASE_TIME устанавливается текущее время;
 7. Формируется ответ вызывающей стороне c HTTP status 200 ([Алгоритм формирования ответа](https://github.com/tamagochy/tamagotchi/wiki/%D0%9C%D0%BA%D0%A1-BasicMechanics#%D0%A4%D0%BE%D1%80%D0%BC%D0%B8%D1%80%D0%BE%D0%B2%D0%B0%D0%BD%D0%B8%D0%B5-%D0%BE%D1%82%D0%B2%D0%B5%D1%82%D0%B0-%D0%BE-%D1%81%D0%BE%D1%81%D1%82%D0%BE%D1%8F%D0%BD%D0%B8%D0%B8-%D0%BF%D0%B8%D1%82%D0%BE%D0%BC%D1%86%D0%B0))
+8. Основной сценарий завершается
 
 ## play
 Назначение: Повысить показатель "Настроение"
@@ -150,6 +136,7 @@
 *  PETS.MOOD увеличивается в зависимости от ACTIONS.CODE на ACTIONS.VALUE ([AC-3](https://github.com/tamagochy/tamagotchi/wiki/%D0%9C%D0%BA%D0%A1-BasicMechanics#ac-3-%D0%A1%D1%83%D0%BC%D0%BC%D0%B0%D1%80%D0%BD%D1%8B%D0%B9-%D0%BF%D0%BE%D0%BA%D0%B0%D0%B7%D0%B0%D1%82%D0%B5%D0%BB%D1%8C-%D0%B1%D0%BE%D0%BB%D1%8C%D1%88%D0%B5-%D0%B2%D0%BE%D0%B7%D0%BC%D0%BE%D0%B6%D0%BD%D0%BE%D0%B3%D0%BE));
 * PETS.LAST_MOOD_INCREASE_TIME устанавливается текущее время;
 8. Формируется ответ вызывающей стороне c HTTP status 200 ([Алгоритм формирования ответа](https://github.com/tamagochy/tamagotchi/wiki/%D0%9C%D0%BA%D0%A1-BasicMechanics#%D0%A4%D0%BE%D1%80%D0%BC%D0%B8%D1%80%D0%BE%D0%B2%D0%B0%D0%BD%D0%B8%D0%B5-%D0%BE%D1%82%D0%B2%D0%B5%D1%82%D0%B0-%D0%BE-%D1%81%D0%BE%D1%81%D1%82%D0%BE%D1%8F%D0%BD%D0%B8%D0%B8-%D0%BF%D0%B8%D1%82%D0%BE%D0%BC%D1%86%D0%B0))
+9. Основной сценарий завершается
 
 ## Получение текущего питомца
 1. Выполняется проверка, что хотя бы один питомец в любом статусе присутствует у пользователя (Проверка не выполняется: [EC-Business](https://github.com/tamagochy/tamagotchi/wiki/%D0%9E%D0%B1%D1%89%D0%B8%D0%B5-%D0%BE%D1%88%D0%B8%D0%B1%D0%BA%D0%B8#ec-business) с code = business.PetNotExists) 
@@ -203,7 +190,7 @@
         "hunger": PETS.HUNGER,
         "rest": PETS.REST,
         "mood": PETS.MOOD,
-        "active": значение true если PETS.STATUS = ACTIVE, иначе false
+        "active": значение true, если PETS.STATUS = ACTIVE, иначе false
     }
 }
 ```
