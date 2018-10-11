@@ -24,9 +24,12 @@
 <tr><td>Транспортный протокол</td><td>HTTP</td></tr>
 <tr><td>Тип сервиса</td><td>REST</td></tr>
 <tr><td>Кодировка</td><td>UTF-8</td></tr>
-<tr><td>Статус</td><td>Ревью</td></tr>
-<tr><td>Версия</td><td>1.0.0</td></tr>
+<tr><td>Статус</td><td>Согласован</td></tr>
+<tr><td>Версия</td><td>1.0.1</td></tr>
 </table>
+
+# Протокол
+[basic-mechanics](https://github.com/tamagochy/tamagotchi/blob/master/swagger/v1/basic-mechanics.yaml)
 
 # Описание методов в микросервисе
 ## getCurrent
@@ -35,11 +38,9 @@
 ### Основной сценарий 
 1. Источник выполняет запрос.
 2. Выполняется проверка параметров запроса на соответствие протоколу ([EC-BadRequest](https://github.com/tamagochy/tamagotchi/wiki/%D0%9E%D0%B1%D1%89%D0%B8%D0%B5-%D0%BE%D1%88%D0%B8%D0%B1%D0%BA%D0%B8#ec-badrequest)).
-3. Выполняется проверка, что хотя бы один питомец в любом статусе присутствует у пользователя (Проверка не выполняется: [EC-Business](https://github.com/tamagochy/tamagotchi/wiki/%D0%9E%D0%B1%D1%89%D0%B8%D0%B5-%D0%BE%D1%88%D0%B8%D0%B1%D0%BA%D0%B8#ec-business) с code == business.PetNotExists) 
-4. Выполняется проверка, что питомец доступен для ухода (Проверка не выполняется: [EC-Business](https://github.com/tamagochy/tamagotchi/wiki/%D0%9E%D0%B1%D1%89%D0%B8%D0%B5-%D0%BE%D1%88%D0%B8%D0%B1%D0%BA%D0%B8#ec-business) с code = business.PetNotFound):
-  * PETS.STATUS = ACTIVE или PETS.STATUS = SLEEP
-5. Формируется ответ вызывающей стороне c HTTP status 200 ([Алгоритм формирования ответа](https://github.com/tamagochy/tamagotchi/wiki/%D0%9C%D0%BA%D0%A1-BasicMechanics#%D0%A4%D0%BE%D1%80%D0%BC%D0%B8%D1%80%D0%BE%D0%B2%D0%B0%D0%BD%D0%B8%D0%B5-%D0%BE%D1%82%D0%B2%D0%B5%D1%82%D0%B0-%D0%BE-%D1%81%D0%BE%D1%81%D1%82%D0%BE%D1%8F%D0%BD%D0%B8%D0%B8-%D0%BF%D0%B8%D1%82%D0%BE%D0%BC%D1%86%D0%B0))
-6. Основной сценарий завершается
+3. Выполняется [получение текущего питомца](https://github.com/tamagochy/tamagotchi/wiki/%D0%9C%D0%BA%D0%A1-BasicMechanics#%D0%9F%D0%BE%D0%BB%D1%83%D1%87%D0%B5%D0%BD%D0%B8%D0%B5-%D1%82%D0%B5%D0%BA%D1%83%D1%89%D0%B5%D0%B3%D0%BE-%D0%BF%D0%B8%D1%82%D0%BE%D0%BC%D1%86%D0%B0)
+4. Формируется ответ вызывающей стороне c HTTP status 200 ([Алгоритм формирования ответа](https://github.com/tamagochy/tamagotchi/wiki/%D0%9C%D0%BA%D0%A1-BasicMechanics#%D0%A4%D0%BE%D1%80%D0%BC%D0%B8%D1%80%D0%BE%D0%B2%D0%B0%D0%BD%D0%B8%D0%B5-%D0%BE%D1%82%D0%B2%D0%B5%D1%82%D0%B0-%D0%BE-%D1%81%D0%BE%D1%81%D1%82%D0%BE%D1%8F%D0%BD%D0%B8%D0%B8-%D0%BF%D0%B8%D1%82%D0%BE%D0%BC%D1%86%D0%B0))
+5. Основной сценарий завершается
 
 ## create
 Назначение: Создать нового питомца
@@ -61,20 +62,23 @@
 
 <table>
 <tr><th>Атрибут</th><th>Значение</th></tr>
-<tr><td>NAME</td><td>Значение request/name</td></tr>
-<tr><td>OWNER_ID</td><td>Значение jwt.payload.user_id</td></tr>
+<tr><td>NAME</td><td>Значение request.body/name</td></tr>
+<tr><td>OWNER_ID</td><td>Значение request.header/jwt.payload.user_id</td></tr>
 <tr><td>HEALTH</td><td>100</td></tr>
 <tr><td>HUNGER</td><td>100</td></tr>
 <tr><td>REST</td><td>100</td></tr>
 <tr><td>MOOD</td><td>100</td></tr>
+<tr><td>LAST_HEALTH_INCREASE_TIME</td><td>Текущая дата и время</td></tr>
+<tr><td>LAST_HUNGER_INCREASE_TIME</td><td>Текущая дата и время</td></tr>
+<tr><td>LAST_REST_INCREASE_TIME</td><td>Текущая дата и время</td></tr>
+<tr><td>LAST_MOOD_INCREASE_TIME</td><td>Текущая дата и время</td></tr>
 <tr><td>CREATE_TIME</td><td>Текущая дата и время</td></tr>
-<tr><td>LAST_ACCESS_TIME</td><td>Текущая дата и время</td></tr>
+<tr><td>LAST_SCHEDULE_APPLY_TIME</td><td>Текущая дата и время</td></tr>
 <tr><td>STATUS</td><td>ACTIVE</td></tr>
 </table>
 
-6. Случайным образом выбирается один из трех показателей (HEALTH, HUNGER, MOOD) и снижается до минимального показателя
-7. После чего сущность добавляется новый экземпляр в таблицу PETS
-
+6. Случайным образом выбирается один из трех показателей (HEALTH, HUNGER, MOOD) и снижается до минимального значения (25%)
+7. После чего сущность добавляется в таблицу PETS
 8. Формируется ответ вызывающей стороне c HTTP status 201([Алгоритм формирования ответа](https://github.com/tamagochy/tamagotchi/wiki/%D0%9C%D0%BA%D0%A1-BasicMechanics#%D0%A4%D0%BE%D1%80%D0%BC%D0%B8%D1%80%D0%BE%D0%B2%D0%B0%D0%BD%D0%B8%D0%B5-%D0%BE%D1%82%D0%B2%D0%B5%D1%82%D0%B0-%D0%BE-%D1%81%D0%BE%D1%81%D1%82%D0%BE%D1%8F%D0%BD%D0%B8%D0%B8-%D0%BF%D0%B8%D1%82%D0%BE%D0%BC%D1%86%D0%B0))
 9. Основной сценарий завершается
 
@@ -104,7 +108,7 @@
 3. Выполняется [повышение показателя PETS.HEALTH](https://github.com/tamagochy/tamagotchi/wiki/%D0%9C%D0%BA%D0%A1-BasicMechanics#%D0%9E%D0%B1%D1%89%D0%B5%D0%B5-%D0%BF%D0%BE%D0%B2%D0%B5%D0%B4%D0%B5%D0%BD%D0%B8%D0%B5-%D0%BF%D0%BE-%D0%BF%D0%BE%D0%B2%D1%8B%D1%88%D0%B5%D0%BD%D0%B8%D1%8E-%D0%BF%D0%BE%D0%BA%D0%B0%D0%B7%D0%B0%D1%82%D0%B5%D0%BB%D1%8F)
 
 ## play
-Назначение: Повысить показатель "Досуг"
+Назначение: Повысить показатель "Настроение"
 
 ### Основной сценарий 
 1. Источник выполняет запрос.
@@ -116,48 +120,56 @@
 <tr><td>action</td><td>Значение соответствует списку возможных значений из ACTIONS.CODE</td><td>validation.Incorrect</td></tr>
 </table>
 
-4. Выполняется [повышение показателя PETS.MOOD](https://github.com/tamagochy/tamagotchi/wiki/%D0%9C%D0%BA%D0%A1-BasicMechanics#%D0%9E%D0%B1%D1%89%D0%B5%D0%B5-%D0%BF%D0%BE%D0%B2%D0%B5%D0%B4%D0%B5%D0%BD%D0%B8%D0%B5-%D0%BF%D0%BE-%D0%BF%D0%BE%D0%B2%D1%8B%D1%88%D0%B5%D0%BD%D0%B8%D1%8E-%D0%BF%D0%BE%D0%BA%D0%B0%D0%B7%D0%B0%D1%82%D0%B5%D0%BB%D1%8F)
-
-## Общее поведение по повышению показателя
-1. Выполняется запрос [getCurrent](https://github.com/tamagochy/tamagotchi/wiki/%D0%9C%D0%BA%D0%A1-BasicMechanics#getcurrent)
-2. Выполняется проверка, что питомец не спит (Проверка не выполняется: [EC-Business](https://github.com/tamagochy/tamagotchi/wiki/%D0%9E%D0%B1%D1%89%D0%B8%D0%B5-%D0%BE%D1%88%D0%B8%D0%B1%D0%BA%D0%B8#ec-business) с code == business.PetNotAvailable):
+4. Выполняется [получение текущего питомца](https://github.com/tamagochy/tamagotchi/wiki/%D0%9C%D0%BA%D0%A1-BasicMechanics#%D0%9F%D0%BE%D0%BB%D1%83%D1%87%D0%B5%D0%BD%D0%B8%D0%B5-%D1%82%D0%B5%D0%BA%D1%83%D1%89%D0%B5%D0%B3%D0%BE-%D0%BF%D0%B8%D1%82%D0%BE%D0%BC%D1%86%D0%B0)
+5. Выполняется проверка, что питомец не спит (Проверка не выполняется: [EC-Business](https://github.com/tamagochy/tamagotchi/wiki/%D0%9E%D0%B1%D1%89%D0%B8%D0%B5-%D0%BE%D1%88%D0%B8%D0%B1%D0%BA%D0%B8#ec-business) с code == business.PetNotAvailable):
   * PETS.STATUS != SLEEP
-
-3. Выполняется проверка, что питомец не достиг критических показателей, чтобы покинуть пользователя ([AC-1](https://github.com/tamagochy/tamagotchi/wiki/%D0%9C%D0%BA%D0%A1-BasicMechanics#ac-1-%D0%9F%D0%B8%D1%82%D0%BE%D0%BC%D0%B5%D1%86-%D0%BF%D0%BE%D0%BA%D0%B8%D0%B4%D0%B0%D0%B5%D1%82-%D0%BF%D0%BE%D0%BB%D1%8C%D0%B7%D0%BE%D0%B2%D0%B0%D1%82%D0%B5%D0%BB%D1%8F))
-  * Текущее время - PETS.LAST_ACCESS_TIME  < 1 суток
-  * Один из показателей != 25 
-4. Выполняется обновление показателей:
-  * Обновляется статус у питомца PETS.STATUS = ACTIVE
-  * Снижаются показатели в соответствии с расписанием SCHEDULE_ITEMS:
-    * Показатель PETS.HUNGER снижается, если текущее время >= SCHEDULE_ITEMS.TIME где  SCHEDULE_ITEMS.IS_DECREASE_HUNGER == TRUE
-    * Показатель PETS.MOOD снижается, если текущее время >= SCHEDULE_ITEMS.TIME где  SCHEDULE_ITEMS.IS_DECREASE_MOOD== TRUE
-    * Показатель PETS.REST снижается, если текущее время >= SCHEDULE_ITEMS.TIME где  SCHEDULE_ITEMS.IS_DECREASE_REST== TRUE
-    * Показатель PETS.HEALTH снижается с вероятностью 50%
-5. Выполняется проверка повышаемого показателя ([AC-2](https://github.com/tamagochy/tamagotchi/wiki/%D0%9C%D0%BA%D0%A1-BasicMechanics#ac-2-%D0%9F%D0%BE%D0%B2%D1%8B%D1%88%D0%B0%D0%B5%D0%BC%D1%8B%D0%B9-%D0%BF%D0%BE%D0%BA%D0%B0%D0%B7%D0%B0%D1%82%D0%B5%D0%BB%D1%8C--100))
-6. Выполняется повышение выбранного показателя:
-  * Если повышаемый показатель == PETS.MOOD, выполняются дополнительные проверки:
-    * в зависимости от ACTIONS.CODE показатель повышается на ACTIONS.VALUE ([AC-3](https://github.com/tamagochy/tamagotchi/wiki/%D0%9C%D0%BA%D0%A1-BasicMechanics#ac-3-%D0%A1%D1%83%D0%BC%D0%BC%D0%B0%D1%80%D0%BD%D1%8B%D0%B9-%D0%BF%D0%BE%D0%BA%D0%B0%D0%B7%D0%B0%D1%82%D0%B5%D0%BB%D1%8C-%D0%B1%D0%BE%D0%BB%D1%8C%D1%88%D0%B5-%D0%B2%D0%BE%D0%B7%D0%BC%D0%BE%D0%B6%D0%BD%D0%BE%D0%B3%D0%BE));
-  * Если повышаемый показатель == PETS.HEALTH устанавливается 100;
-  * Если повышаемый показатель == PETS.HUNGER, то показатель увеличивается на 25;
-  * Если повышаемый показатель == PETS.REST устанавливается 100, а также обновляется статус у питомца PETS.STATUS = SLEEP 
-7. В таблице PETS обновляется экземпляр, устанавливается PETS.LAST_ACCESS_TIME = Текущие дата и время
+6. Выполняется проверка повышаемого показателя ([AC-2](https://github.com/tamagochy/tamagotchi/wiki/%D0%9C%D0%BA%D0%A1-BasicMechanics#ac-2-%D0%9F%D0%BE%D0%B2%D1%8B%D1%88%D0%B0%D0%B5%D0%BC%D1%8B%D0%B9-%D0%BF%D0%BE%D0%BA%D0%B0%D0%B7%D0%B0%D1%82%D0%B5%D0%BB%D1%8C--100))
+7. Выполняется повышение показателя:
+*  PETS.MOOD увеличивается в зависимости от ACTIONS.CODE на ACTIONS.VALUE ([AC-3](https://github.com/tamagochy/tamagotchi/wiki/%D0%9C%D0%BA%D0%A1-BasicMechanics#ac-3-%D0%A1%D1%83%D0%BC%D0%BC%D0%B0%D1%80%D0%BD%D1%8B%D0%B9-%D0%BF%D0%BE%D0%BA%D0%B0%D0%B7%D0%B0%D1%82%D0%B5%D0%BB%D1%8C-%D0%B1%D0%BE%D0%BB%D1%8C%D1%88%D0%B5-%D0%B2%D0%BE%D0%B7%D0%BC%D0%BE%D0%B6%D0%BD%D0%BE%D0%B3%D0%BE));
+* PETS.LAST_MOOD_INCREASE_TIME устанавливается текущее время;
 8. Формируется ответ вызывающей стороне c HTTP status 200 ([Алгоритм формирования ответа](https://github.com/tamagochy/tamagotchi/wiki/%D0%9C%D0%BA%D0%A1-BasicMechanics#%D0%A4%D0%BE%D1%80%D0%BC%D0%B8%D1%80%D0%BE%D0%B2%D0%B0%D0%BD%D0%B8%D0%B5-%D0%BE%D1%82%D0%B2%D0%B5%D1%82%D0%B0-%D0%BE-%D1%81%D0%BE%D1%81%D1%82%D0%BE%D1%8F%D0%BD%D0%B8%D0%B8-%D0%BF%D0%B8%D1%82%D0%BE%D0%BC%D1%86%D0%B0))
-9. Основной сценарий завершается
 
+## Получение текущего питомца
+1. Выполняется проверка, что хотя бы один питомец в любом статусе присутствует у пользователя (Проверка не выполняется: [EC-Business](https://github.com/tamagochy/tamagotchi/wiki/%D0%9E%D0%B1%D1%89%D0%B8%D0%B5-%D0%BE%D1%88%D0%B8%D0%B1%D0%BA%D0%B8#ec-business) с code = business.PetNotExists) 
+* PETS.OWNER_ID = jwt.payload.user_id
+2. Выполняется проверка, что питомец доступен для ухода (Проверка не выполняется: [EC-Business](https://github.com/tamagochy/tamagotchi/wiki/%D0%9E%D0%B1%D1%89%D0%B8%D0%B5-%D0%BE%D1%88%D0%B8%D0%B1%D0%BA%D0%B8#ec-business) с code = business.PetNotFound):
+  * PETS.STATUS = ACTIVE или PETS.STATUS = SLEEP
+3. Для найденного питомца выполняется [алгоритм по применению расписания](https://github.com/tamagochy/tamagotchi/wiki/%D0%9C%D0%BA%D0%A1-BasicMechanics#%D0%90%D0%BB%D0%B3%D0%BE%D1%80%D0%B8%D1%82%D0%BC-%D0%BF%D0%BE-%D0%BF%D1%80%D0%B8%D0%BC%D0%B5%D0%BD%D0%B5%D0%BD%D0%B8%D1%8E-%D1%80%D0%B0%D1%81%D0%BF%D0%B8%D1%81%D0%B0%D0%BD%D0%B8%D1%8F)
 
+## Алгоритм по применению расписания
+1. Выполняется проверка, что питомец не достиг критических показателей, чтобы покинуть пользователя ([AC-1](https://github.com/tamagochy/tamagotchi/wiki/%D0%9C%D0%BA%D0%A1-BasicMechanics#ac-1-%D0%9F%D0%B8%D1%82%D0%BE%D0%BC%D0%B5%D1%86-%D0%BF%D0%BE%D0%BA%D0%B8%D0%B4%D0%B0%D0%B5%D1%82-%D0%BF%D0%BE%D0%BB%D1%8C%D0%B7%D0%BE%D0%B2%D0%B0%D1%82%D0%B5%D0%BB%D1%8F))
+  * Текущее время - MINTIME(PETS.LAST_HUNGER_INCREASE_TIME, PETS.LAST_HEALTH_INCREASE_TIME, PETS.LAST_REST_INCREASE_TIME, PETS.LAST_MOOD_INCREASE_TIME) < 1 суток
+  * Показатель, который дольше всех не повышали > 25 
+2. Выбирается список событий, для которых SCHEDULE_ITEMS.TIME удовлетворяет условиям ([AC-4](https://github.com/tamagochy/tamagotchi/wiki/%D0%9C%D0%BA%D0%A1-BasicMechanics#ac-4-%D0%9D%D0%B5-%D0%BD%D0%B0%D0%B9%D0%B4%D0%B5%D0%BD%D0%BE-%D0%BD%D0%B8-%D0%BE%D0%B4%D0%BD%D0%BE-%D1%81%D0%BE%D0%B1%D1%8B%D1%82%D0%B8%D0%B5)):
+* \> PETS.LAST_SCHEDULE_APPLY_TIME
+* <= Текущее время
+3. Выполняется обновление показателей:
+  * Обновляется статус у питомца PETS.STATUS = ACTIVE, если PETS.STATUS = SLEEP И SCHEDULE_ITEMS.IS_BEGINNING_OF_DAY = TRUE
+  * Снижаются показатели в соответствии с расписанием SCHEDULE_ITEMS:
+    * Показатель PETS.HUNGER снижается, если SCHEDULE_ITEMS.IS_DECREASE_HUNGER = TRUE
+    * Показатель PETS.MOOD снижается, если SCHEDULE_ITEMS.IS_DECREASE_MOOD = TRUE
+    * Показатель PETS.REST снижается, если SCHEDULE_ITEMS.IS_DECREASE_REST = TRUE
+    * Показатель PETS.HEALTH снижается с вероятностью 50%, если SCHEDULE_ITEMS.IS_BEGINNING_OF_DAY = TRUE
+4. В таблице PETS обновляется текущий экземпляр, устанавливается PETS.LAST_SCHEDULE_APPLY_TIME = Текущие дата и время
+5. Сохраняем текущий экземпляр в PETS
+6. Продолжить основной сценарий
 
 ## Альтернативные сценарии
 ### AC-1: Питомец покидает пользователя
-1. В таблице PETS обновляется экземпляр, устанавливается PETS.STATUS = LEAVE
-2. Формируется ответ вызывающей стороне [EC-Business](https://github.com/tamagochy/tamagotchi/wiki/%D0%9E%D0%B1%D1%89%D0%B8%D0%B5-%D0%BE%D1%88%D0%B8%D0%B1%D0%BA%D0%B8#ec-business) с code == business.PetNotFound
-3. Сценарий завершается
+1. В таблице PETS обновляется текущий экземпляр, устанавливается PETS.STATUS = LEAVE
+2. Формируется ответ вызывающей стороне [EC-Business](https://github.com/tamagochy/tamagotchi/wiki/%D0%9E%D0%B1%D1%89%D0%B8%D0%B5-%D0%BE%D1%88%D0%B8%D0%B1%D0%BA%D0%B8#ec-business) с code = business.PetNotFound
+3. Основной сценарий завершается
 
 ### AC-2: Повышаемый показатель == 100
-1. Формируется ответ вызывающей стороне [EC-Business](https://github.com/tamagochy/tamagotchi/wiki/%D0%9E%D0%B1%D1%89%D0%B8%D0%B5-%D0%BE%D1%88%D0%B8%D0%B1%D0%BA%D0%B8#ec-business) с code == business.IndicatorFull
+1. Формируется ответ вызывающей стороне [EC-Business](https://github.com/tamagochy/tamagotchi/wiki/%D0%9E%D0%B1%D1%89%D0%B8%D0%B5-%D0%BE%D1%88%D0%B8%D0%B1%D0%BA%D0%B8#ec-business) с code = business.IndicatorFull
 2. Сценарий завершается
 
 ### AC-3: Суммарный показатель больше возможного
-1. Значение PETS.MOOD устанавливается = 100
+1. Значение повышаемого показателя устанавливается = 100
+2. Продолжается основной сценарий
+
+### AC-4: Не найдено ни одно событие
+1. [Алгоритм](https://github.com/tamagochy/tamagotchi/wiki/%D0%9C%D0%BA%D0%A1-BasicMechanics#%D0%90%D0%BB%D0%B3%D0%BE%D1%80%D0%B8%D1%82%D0%BC-%D0%BF%D0%BE-%D0%BF%D1%80%D0%B8%D0%BC%D0%B5%D0%BD%D0%B5%D0%BD%D0%B8%D1%8E-%D1%80%D0%B0%D1%81%D0%BF%D0%B8%D1%81%D0%B0%D0%BD%D0%B8%D1%8F) завершается
 2. Продолжается основной сценарий
 
 ##  Формирование ответа о состоянии питомца
@@ -174,7 +186,7 @@
 }
 ```
 
-# Конфигурационные параметры
+# Структура и содержание таблиц
 ## Структура таблицы PETS 
 <table>
 <tr><th>Название атрибута</th><th>Тип</th><th>Опции</th></tr>
@@ -185,8 +197,12 @@
 <tr><td>HUNGER</td><td>int</td><td>NOT NULL</td></tr>
 <tr><td>REST</td><td>int</td><td>NOT NULL</td></tr>
 <tr><td>MOOD</td><td>int</td><td>NOT NULL</td></tr>
+<tr><td>LAST_HEALTH_INCREASE_TIME</td><td>TIMESTAMP</td><td>NOT NULL</td></tr>
+<tr><td>LAST_HUNGER_INCREASE_TIME</td><td>TIMESTAMP</td><td>NOT NULL</td></tr>
+<tr><td>LAST_REST_INCREASE_TIME</td><td>TIMESTAMP</td><td>NOT NULL</td></tr>
+<tr><td>LAST_MOOD_INCREASE_TIME</td><td>TIMESTAMP</td><td>NOT NULL</td></tr>
 <tr><td>CREATE_TIME</td><td>TIMESTAMP</td><td>NOT NULL</td></tr>
-<tr><td>LAST_ACCESS_TIME</td><td>TIMESTAMP</td><td>NOT NULL</td></tr>
+<tr><td>LAST_SCHEDULE_APPLY_TIME</td><td>TIMESTAMP</td><td>NOT NULL</td></tr>
 <tr><td>STATUS</td><td>varchar(10)</td><td>NOT NULL</td></tr>
 </table>
 
