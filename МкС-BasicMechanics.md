@@ -1,3 +1,26 @@
+* [Общие сведения](https://github.com/tamagochy/tamagotchi/wiki/%D0%9C%D0%BA%D0%A1-BasicMechanics#%D0%9E%D0%B1%D1%89%D0%B8%D0%B5-%D1%81%D0%B2%D0%B5%D0%B4%D0%B5%D0%BD%D0%B8%D1%8F)
+* [Протокол]()
+* [Описание методов в микросервисе](https://github.com/tamagochy/tamagotchi/wiki/%D0%9C%D0%BA%D0%A1-BasicMechanics#%D0%9E%D0%BF%D0%B8%D1%81%D0%B0%D0%BD%D0%B8%D0%B5-%D0%BC%D0%B5%D1%82%D0%BE%D0%B4%D0%BE%D0%B2-%D0%B2-%D0%BC%D0%B8%D0%BA%D1%80%D0%BE%D1%81%D0%B5%D1%80%D0%B2%D0%B8%D1%81%D0%B5)
+  * [getcurrent](https://github.com/tamagochy/tamagotchi/wiki/%D0%9C%D0%BA%D0%A1-BasicMechanics#getcurrent)
+  * [create](https://github.com/tamagochy/tamagotchi/wiki/%D0%9C%D0%BA%D0%A1-BasicMechanics#create)
+  * [feed](https://github.com/tamagochy/tamagotchi/wiki/%D0%9C%D0%BA%D0%A1-BasicMechanics#feed)
+  * [sleep](https://github.com/tamagochy/tamagotchi/wiki/%D0%9C%D0%BA%D0%A1-BasicMechanics#sleep)
+  * [treat](https://github.com/tamagochy/tamagotchi/wiki/%D0%9C%D0%BA%D0%A1-BasicMechanics#treat)
+  * [play](https://github.com/tamagochy/tamagotchi/wiki/%D0%9C%D0%BA%D0%A1-BasicMechanics#play)
+  * [getActions](https://github.com/tamagochy/tamagotchi/wiki/%D0%9C%D0%BA%D0%A1-BasicMechanics#getActions)
+  * [getSchedule](https://github.com/tamagochy/tamagotchi/wiki/%D0%9C%D0%BA%D0%A1-BasicMechanics#getSchedule)
+  * [Получение текущего питомца](https://github.com/tamagochy/tamagotchi/wiki/%D0%9C%D0%BA%D0%A1-BasicMechanics#%D0%9F%D0%BE%D0%BB%D1%83%D1%87%D0%B5%D0%BD%D0%B8%D0%B5-%D1%82%D0%B5%D0%BA%D1%83%D1%89%D0%B5%D0%B3%D0%BE-%D0%BF%D0%B8%D1%82%D0%BE%D0%BC%D1%86%D0%B0)
+  * [Алгоритм по применению расписания](https://github.com/tamagochy/tamagotchi/wiki/%D0%9C%D0%BA%D0%A1-BasicMechanics#%D0%90%D0%BB%D0%B3%D0%BE%D1%80%D0%B8%D1%82%D0%BC-%D0%BF%D0%BE-%D0%BF%D1%80%D0%B8%D0%BC%D0%B5%D0%BD%D0%B5%D0%BD%D0%B8%D1%8E-%D1%80%D0%B0%D1%81%D0%BF%D0%B8%D1%81%D0%B0%D0%BD%D0%B8%D1%8F)
+  * [Альтернативные сценарии](https://github.com/tamagochy/tamagotchi/wiki/%D0%9C%D0%BA%D0%A1-BasicMechanics#%D0%90%D0%BB%D1%8C%D1%82%D0%B5%D1%80%D0%BD%D0%B0%D1%82%D0%B8%D0%B2%D0%BD%D1%8B%D0%B5-%D1%81%D1%86%D0%B5%D0%BD%D0%B0%D1%80%D0%B8%D0%B8)
+    * [AC-1: Питомец покидает пользователя](https://github.com/tamagochy/tamagotchi/wiki/%D0%9C%D0%BA%D0%A1-BasicMechanics#ac-1-%D0%9F%D0%B8%D1%82%D0%BE%D0%BC%D0%B5%D1%86-%D0%BF%D0%BE%D0%BA%D0%B8%D0%B4%D0%B0%D0%B5%D1%82-%D0%BF%D0%BE%D0%BB%D1%8C%D0%B7%D0%BE%D0%B2%D0%B0%D1%82%D0%B5%D0%BB%D1%8F)
+    * [AC-2: Повышаемый показатель == 100](https://github.com/tamagochy/tamagotchi/wiki/%D0%9C%D0%BA%D0%A1-BasicMechanics#ac-2-%D0%9F%D0%BE%D0%B2%D1%8B%D1%88%D0%B0%D0%B5%D0%BC%D1%8B%D0%B9-%D0%BF%D0%BE%D0%BA%D0%B0%D0%B7%D0%B0%D1%82%D0%B5%D0%BB%D1%8C--100)
+    * [AC-3: Суммарный показатель больше возможного](https://github.com/tamagochy/tamagotchi/wiki/%D0%9C%D0%BA%D0%A1-BasicMechanics#ac-3-%D0%A1%D1%83%D0%BC%D0%BC%D0%B0%D1%80%D0%BD%D1%8B%D0%B9-%D0%BF%D0%BE%D0%BA%D0%B0%D0%B7%D0%B0%D1%82%D0%B5%D0%BB%D1%8C-%D0%B1%D0%BE%D0%BB%D1%8C%D1%88%D0%B5-%D0%B2%D0%BE%D0%B7%D0%BC%D0%BE%D0%B6%D0%BD%D0%BE%D0%B3%D0%BE)
+	* [AC-4: Не найдено ни одно событие] (https://github.com/tamagochy/tamagotchi/wiki/%D0%9C%D0%BA%D0%A1-BasicMechanics#ac-4-%D0%9D%D0%B5-%D0%BD%D0%B0%D0%B9%D0%B4%D0%B5%D0%BD%D0%BE-%D0%BD%D0%B8-%D0%BE%D0%B4%D0%BD%D0%BE-%D1%81%D0%BE%D0%B1%D1%8B%D1%82%D0%B8%D0%B5)
+* [Структура и содержание таблиц](https://github.com/tamagochy/tamagotchi/wiki/%D0%9C%D0%BA%D0%A1-BasicMechanics#%D0%A1%D1%82%D1%80%D1%83%D0%BA%D1%82%D1%83%D1%80%D0%B0-%D0%B8-%D1%81%D0%BE%D0%B4%D0%B5%D1%80%D0%B6%D0%B0%D0%BD%D0%B8%D0%B5-%D1%82%D0%B0%D0%B1%D0%BB%D0%B8%D1%86)
+  * [Структура таблицы PETS](https://github.com/tamagochy/tamagotchi/wiki/%D0%9C%D0%BA%D0%A1-BasicMechanics#%D0%A1%D1%82%D1%80%D1%83%D0%BA%D1%82%D1%83%D1%80%D0%B0-%D1%82%D0%B0%D0%B1%D0%BB%D0%B8%D1%86%D1%8B-pets)
+  * [Структура таблицы SCHEDULE_ITEMS](https://github.com/tamagochy/tamagotchi/wiki/%D0%9C%D0%BA%D0%A1-BasicMechanics#%D0%A1%D1%82%D1%80%D1%83%D0%BA%D1%82%D1%83%D1%80%D0%B0-%D1%82%D0%B0%D0%B1%D0%BB%D0%B8%D1%86%D1%8B-schedule_items)
+  * [Структура таблицы ACTIONS](https://github.com/tamagochy/tamagotchi/wiki/%D0%9C%D0%BA%D0%A1-BasicMechanics#%D0%A1%D1%82%D1%80%D1%83%D0%BA%D1%82%D1%83%D1%80%D0%B0-%D1%82%D0%B0%D0%B1%D0%BB%D0%B8%D1%86%D1%8B-actions)
+
 
 # Общие сведения
 <table>
@@ -137,6 +160,45 @@
 * PETS.LAST_MOOD_INCREASE_TIME устанавливается текущее время;
 8. Формируется ответ вызывающей стороне c HTTP status 200 ([Алгоритм формирования ответа](https://github.com/tamagochy/tamagotchi/wiki/%D0%9C%D0%BA%D0%A1-BasicMechanics#%D0%A4%D0%BE%D1%80%D0%BC%D0%B8%D1%80%D0%BE%D0%B2%D0%B0%D0%BD%D0%B8%D0%B5-%D0%BE%D1%82%D0%B2%D0%B5%D1%82%D0%B0-%D0%BE-%D1%81%D0%BE%D1%81%D1%82%D0%BE%D1%8F%D0%BD%D0%B8%D0%B8-%D0%BF%D0%B8%D1%82%D0%BE%D0%BC%D1%86%D0%B0))
 9. Основной сценарий завершается
+
+## getActions
+Назначение: Получение списка действий
+
+1. Источник выполняет запрос.
+2. Выполняется проверка параметров запроса на соответствие протоколу ([EC-BadRequest](https://github.com/tamagochy/tamagotchi/wiki/%D0%9E%D0%B1%D1%89%D0%B8%D0%B5-%D0%BE%D1%88%D0%B8%D0%B1%D0%BA%D0%B8#ec-badrequest)).
+3. Выполняется запрос на получение списка возможных действий из ACTIONS ([EC-Exception](https://github.com/tamagochy/tamagotchi/wiki/%D0%9E%D0%B1%D1%89%D0%B8%D0%B5-%D0%BE%D1%88%D0%B8%D0%B1%D0%BA%D0%B8#ec-exception))
+4. Формируется ответ вызывающей стороне c HTTP status 200:
+```
+{
+    "data": [
+        {
+            "code": ACTIONS.CODE,
+            "description": ACTIONS.DESCRIPTION,
+            "value": ACTIONS.VALUE
+        }
+    ]
+}
+```
+5. Основной сценарий завершается
+
+## getSchedule
+Назначение: Получение расписания
+
+1. Источник выполняет запрос.
+2. Выполняется проверка параметров запроса на соответствие протоколу ([EC-BadRequest](https://github.com/tamagochy/tamagotchi/wiki/%D0%9E%D0%B1%D1%89%D0%B8%D0%B5-%D0%BE%D1%88%D0%B8%D0%B1%D0%BA%D0%B8#ec-badrequest)).
+3. Выполняется запрос на получение списка возможных действий из SCHEDULE_ITEMS ([EC-Exception](https://github.com/tamagochy/tamagotchi/wiki/%D0%9E%D0%B1%D1%89%D0%B8%D0%B5-%D0%BE%D1%88%D0%B8%D0%B1%D0%BA%D0%B8#ec-exception))
+4. Формируется ответ вызывающей стороне c HTTP status 200:
+```
+{
+    "data": [
+        {
+            "description": SCHEDULE_ITEMS.DESCRIPTION,
+            "time": SCHEDULE_ITEMS.TIME
+        }
+    ]
+}
+```
+5. Основной сценарий завершается
 
 ## Получение текущего питомца
 1. Выполняется проверка, что хотя бы один питомец в любом статусе присутствует у пользователя (Проверка не выполняется: [EC-Business](https://github.com/tamagochy/tamagotchi/wiki/%D0%9E%D0%B1%D1%89%D0%B8%D0%B5-%D0%BE%D1%88%D0%B8%D0%B1%D0%BA%D0%B8#ec-business) с code = business.PetNotExists) 
