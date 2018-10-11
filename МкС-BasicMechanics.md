@@ -25,7 +25,7 @@
 <tr><td>Тип сервиса</td><td>REST</td></tr>
 <tr><td>Кодировка</td><td>UTF-8</td></tr>
 <tr><td>Статус</td><td>Ревью</td></tr>
-<tr><td>Версия</td><td>1.0</td></tr>
+<tr><td>Версия</td><td>1.0.0</td></tr>
 </table>
 
 # Описание методов в микросервисе
@@ -35,19 +35,19 @@
 ### Основной сценарий 
 1. Источник выполняет запрос.
 2. Выполняется проверка параметров запроса на соответствие протоколу ([EC-BadRequest](https://github.com/tamagochy/tamagotchi/wiki/%D0%9E%D0%B1%D1%89%D0%B8%D0%B5-%D0%BE%D1%88%D0%B8%D0%B1%D0%BA%D0%B8#ec-badrequest)).
-3. Выполняется проверка, что текущий питомец существует (Проверка не выполняется: [EC-Business](https://github.com/tamagochy/tamagotchi/wiki/%D0%9E%D0%B1%D1%89%D0%B8%D0%B5-%D0%BE%D1%88%D0%B8%D0%B1%D0%BA%D0%B8#ec-business) с code == business.PetNotExists) 
-4. Выполняется проверка, что питомец доступен для ухода (Проверка не выполняется: [EC-Business](https://github.com/tamagochy/tamagotchi/wiki/%D0%9E%D0%B1%D1%89%D0%B8%D0%B5-%D0%BE%D1%88%D0%B8%D0%B1%D0%BA%D0%B8#ec-business) с code == business.PetNotFound):
+3. Выполняется проверка, что хотя бы один питомец в любом статусе присутствует у пользователя (Проверка не выполняется: [EC-Business](https://github.com/tamagochy/tamagotchi/wiki/%D0%9E%D0%B1%D1%89%D0%B8%D0%B5-%D0%BE%D1%88%D0%B8%D0%B1%D0%BA%D0%B8#ec-business) с code == business.PetNotExists) 
+4. Выполняется проверка, что питомец доступен для ухода (Проверка не выполняется: [EC-Business](https://github.com/tamagochy/tamagotchi/wiki/%D0%9E%D0%B1%D1%89%D0%B8%D0%B5-%D0%BE%D1%88%D0%B8%D0%B1%D0%BA%D0%B8#ec-business) с code = business.PetNotFound):
   * PETS.STATUS = ACTIVE или PETS.STATUS = SLEEP
 5. Формируется ответ вызывающей стороне c HTTP status 200:
 
 ```
 {
     "data": {
-        "health": 100,
-        "hunger": 100,
-        "rest": 100,
-        "mood": 100,
-        "active": true
+        "health": PETS.HEALTH,
+        "hunger": PETS.HUNGER,
+        "rest": PETS.REST,
+        "mood": PETS.MOOD,
+        "active": значение true если PETS.STATUS = ACTIVE, иначе false
     }
 }
 ```
@@ -195,6 +195,19 @@
 ### AC-3: Суммарный показатель больше возможного
 1. Значение PETS.MOOD устанавливается = 100
 2. Продолжается основной сценарий
+
+##  Формирование ответа о состоянии питомца
+```
+{
+    "data": {
+        "health": PETS.HEALTH,
+        "hunger": PETS.HUNGER,
+        "rest": PETS.REST,
+        "mood": PETS.MOOD,
+        "active": значение true если PETS.STATUS = ACTIVE, иначе false
+    }
+}
+```
 
 # Конфигурационные параметры
 ## Структура таблицы PETS 
