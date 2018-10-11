@@ -38,19 +38,7 @@
 3. Выполняется проверка, что хотя бы один питомец в любом статусе присутствует у пользователя (Проверка не выполняется: [EC-Business](https://github.com/tamagochy/tamagotchi/wiki/%D0%9E%D0%B1%D1%89%D0%B8%D0%B5-%D0%BE%D1%88%D0%B8%D0%B1%D0%BA%D0%B8#ec-business) с code == business.PetNotExists) 
 4. Выполняется проверка, что питомец доступен для ухода (Проверка не выполняется: [EC-Business](https://github.com/tamagochy/tamagotchi/wiki/%D0%9E%D0%B1%D1%89%D0%B8%D0%B5-%D0%BE%D1%88%D0%B8%D0%B1%D0%BA%D0%B8#ec-business) с code = business.PetNotFound):
   * PETS.STATUS = ACTIVE или PETS.STATUS = SLEEP
-5. Формируется ответ вызывающей стороне c HTTP status 200:
-
-```
-{
-    "data": {
-        "health": PETS.HEALTH,
-        "hunger": PETS.HUNGER,
-        "rest": PETS.REST,
-        "mood": PETS.MOOD,
-        "active": значение true если PETS.STATUS = ACTIVE, иначе false
-    }
-}
-```
+5. Формируется ответ вызывающей стороне c HTTP status 200 ([Алгоритм формирования ответа](https://github.com/tamagochy/tamagotchi/wiki/%D0%9C%D0%BA%D0%A1-BasicMechanics#%D0%A4%D0%BE%D1%80%D0%BC%D0%B8%D1%80%D0%BE%D0%B2%D0%B0%D0%BD%D0%B8%D0%B5-%D0%BE%D1%82%D0%B2%D0%B5%D1%82%D0%B0-%D0%BE-%D1%81%D0%BE%D1%81%D1%82%D0%BE%D1%8F%D0%BD%D0%B8%D0%B8-%D0%BF%D0%B8%D1%82%D0%BE%D0%BC%D1%86%D0%B0))
 6. Основной сценарий завершается
 
 ## create
@@ -87,19 +75,7 @@
 6. Случайным образом выбирается один из трех показателей (HEALTH, HUNGER, MOOD) и снижается до минимального показателя
 7. После чего сущность добавляется новый экземпляр в таблицу PETS
 
-8. Формируется ответ вызывающей стороне c HTTP status 201:
-
-```
-{
-    "data": {
-        "health": 100,
-        "hunger": 100,
-        "rest": 100,
-        "mood": 100,
-        "active": true
-    }
-}
-```
+8. Формируется ответ вызывающей стороне c HTTP status 201([Алгоритм формирования ответа](https://github.com/tamagochy/tamagotchi/wiki/%D0%9C%D0%BA%D0%A1-BasicMechanics#%D0%A4%D0%BE%D1%80%D0%BC%D0%B8%D1%80%D0%BE%D0%B2%D0%B0%D0%BD%D0%B8%D0%B5-%D0%BE%D1%82%D0%B2%D0%B5%D1%82%D0%B0-%D0%BE-%D1%81%D0%BE%D1%81%D1%82%D0%BE%D1%8F%D0%BD%D0%B8%D0%B8-%D0%BF%D0%B8%D1%82%D0%BE%D0%BC%D1%86%D0%B0))
 9. Основной сценарий завершается
 
 
@@ -165,19 +141,7 @@
   * Если повышаемый показатель == PETS.HUNGER, то показатель увеличивается на 25;
   * Если повышаемый показатель == PETS.REST устанавливается 100, а также обновляется статус у питомца PETS.STATUS = SLEEP 
 7. В таблице PETS обновляется экземпляр, устанавливается PETS.LAST_ACCESS_TIME = Текущие дата и время
-8. Формируется ответ вызывающей стороне c HTTP status 200:
-
-```
-{
-    "data": {
-        "health": 100,
-        "hunger": 100,
-        "rest": 100,
-        "mood": 100,
-        "active": true
-    }
-}
-```
+8. Формируется ответ вызывающей стороне c HTTP status 200 ([Алгоритм формирования ответа](https://github.com/tamagochy/tamagotchi/wiki/%D0%9C%D0%BA%D0%A1-BasicMechanics#%D0%A4%D0%BE%D1%80%D0%BC%D0%B8%D1%80%D0%BE%D0%B2%D0%B0%D0%BD%D0%B8%D0%B5-%D0%BE%D1%82%D0%B2%D0%B5%D1%82%D0%B0-%D0%BE-%D1%81%D0%BE%D1%81%D1%82%D0%BE%D1%8F%D0%BD%D0%B8%D0%B8-%D0%BF%D0%B8%D1%82%D0%BE%D0%BC%D1%86%D0%B0))
 9. Основной сценарий завершается
 
 
@@ -200,6 +164,7 @@
 ```
 {
     "data": {
+        "name": PETS.NAME,
         "health": PETS.HEALTH,
         "hunger": PETS.HUNGER,
         "rest": PETS.REST,
