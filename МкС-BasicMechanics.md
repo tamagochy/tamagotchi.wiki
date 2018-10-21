@@ -210,7 +210,6 @@
 ## Алгоритм по применению расписания
 1. Выполняется проверка, что питомец не достиг критических показателей, чтобы покинуть пользователя ([AC-1](https://github.com/tamagochy/tamagotchi/wiki/%D0%9C%D0%BA%D0%A1-BasicMechanics#ac-1-%D0%9F%D0%B8%D1%82%D0%BE%D0%BC%D0%B5%D1%86-%D0%BF%D0%BE%D0%BA%D0%B8%D0%B4%D0%B0%D0%B5%D1%82-%D0%BF%D0%BE%D0%BB%D1%8C%D0%B7%D0%BE%D0%B2%D0%B0%D1%82%D0%B5%D0%BB%D1%8F))
   * Текущее время - MINTIME(PETS.LAST_HUNGER_INCREASE_TIME, PETS.LAST_HEALTH_INCREASE_TIME, PETS.LAST_REST_INCREASE_TIME, PETS.LAST_MOOD_INCREASE_TIME) < 1 суток
-  * Показатель, который дольше всех не повышали > 25 
 2. Выбирается список событий, для которых SCHEDULE_ITEMS.TIME удовлетворяет условиям ([AC-4](https://github.com/tamagochy/tamagotchi/wiki/%D0%9C%D0%BA%D0%A1-BasicMechanics#ac-4-%D0%9D%D0%B5-%D0%BD%D0%B0%D0%B9%D0%B4%D0%B5%D0%BD%D0%BE-%D0%BD%D0%B8-%D0%BE%D0%B4%D0%BD%D0%BE-%D1%81%D0%BE%D0%B1%D1%8B%D1%82%D0%B8%D0%B5)):
 * \> PETS.LAST_SCHEDULE_APPLY_TIME
 * <= Текущее время
