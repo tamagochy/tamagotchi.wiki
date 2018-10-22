@@ -31,7 +31,7 @@
 <tr><td>Тип сервиса</td><td>REST</td></tr>
 <tr><td>Кодировка</td><td>UTF-8</td></tr>
 <tr><td>Статус</td><td>Согласован</td></tr>
-<tr><td>Версия</td><td>1.0.1</td></tr>
+<tr><td>Версия</td><td>1.0.3</td></tr>
 </table>
 
 # Протокол
