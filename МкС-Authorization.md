@@ -30,7 +30,7 @@
 <tr><td>password</td><td>Длина пароля >= 8 и <= 24 символов</td><td>validation.Incorrect</td></tr>
 </table>
 
-4. Выполняется проверка, что пользователь зарегистрирован, т.е. введённый логин есть в базе данных (Проверка не выполняется: [EC-Business](https://github.com/tamagochy/tamagotchi/wiki/%D0%9E%D0%B1%D1%89%D0%B8%D0%B5-%D0%BE%D1%88%D0%B8%D0%B1%D0%BA%D0%B8#ec-business) с code = business.UserNotRegistred)
+4. Выполняется проверка, что пользователь зарегистрирован, т.е. введённый логин есть в базе данных (Проверка не выполняется: [EC-Business](https://github.com/tamagochy/tamagotchi/wiki/%D0%9E%D0%B1%D1%89%D0%B8%D0%B5-%D0%BE%D1%88%D0%B8%D0%B1%D0%BA%D0%B8#ec-business) с code = business.UserDoesNotExist)
 
 5. Выполняется проверка, что введённый пароль совпадает с паролем для введённого логина (Проверка не выполняется: [EC-Business](https://github.com/tamagochy/tamagotchi/wiki/%D0%9E%D0%B1%D1%89%D0%B8%D0%B5-%D0%BE%D1%88%D0%B8%D0%B1%D0%BA%D0%B8#ec-business) с code = business.WrongPassword)
 
@@ -74,25 +74,16 @@
 <tr><td>password</td><td>Длина пароля >= 8 и <= 24 символов</td><td>validation.Incorrect</td></tr>
 <tr><td>passwordConfirm</td><td>Поле передано в запросе</td><td>validation.Missing</td></tr>
 <tr><td>passwordConfirm</td><td>Длина пароля >= 8 и <= 24 символов</td><td>validation.Incorrect</td></tr>
+<tr><td>password и passwordConfirm</td><td>Поля password и passwordConfirm совпадают</td><td>validation.Incorrect</td></tr>
 <tr><td>email</td><td>Поле передано в запросе</td><td>validation.Missing</td></tr>
-<tr><td>email</td><td>Поле соответствует маске, описанной [Ссылка](https://github.com/tamagochy/tamagotchi/wiki/%D0%9C%D0%BA%D0%A1-Authorization#%D0%A0%D0%B5%D0%B3%D1%83%D0%BB%D1%8F%D1%80%D0%BD%D0%BE%D0%B5-%D0%B2%D1%8B%D1%80%D0%B0%D0%B6%D0%B5%D0%BD%D0%B8%D0%B5-%D0%B4%D0%BB%D1%8F-%D0%B2%D0%B0%D0%BB%D0%B8%D0%B4%D0%B0%D1%86%D0%B8%D0%B8-%D0%B0%D0%B4%D1%80%D0%B5%D1%81%D0%B0-%D1%8D%D0%BB%D0%B5%D0%BA%D1%82%D1%80%D0%BE%D0%BD%D0%BD%D0%BE%D0%B9-%D0%BF%D0%BE%D1%87%D1%82%D1%8B)</td><td>validation.Incorrect</td></tr>
-
+<tr><td>email</td><td>Поле соответствует маске, описанной регулярным выражением</td><td>validation.Incorrect</td></tr>
 </table>
 
-4. Выполняется проверка, что пользователь зарегистрирован, т.е. введённый логин есть в базе данных (Проверка не выполняется: [EC-Business](https://github.com/tamagochy/tamagotchi/wiki/%D0%9E%D0%B1%D1%89%D0%B8%D0%B5-%D0%BE%D1%88%D0%B8%D0%B1%D0%BA%D0%B8#ec-business) с code = business.UserNotRegistred)
+[Регулярное выражение для проверки адреса электронной почты](https://github.com/tamagochy/tamagotchi/wiki/%D0%90%D0%BB%D0%B3%D0%BE%D1%80%D0%B8%D1%82%D0%BC%D1%8B-%D0%BF%D1%80%D0%BE%D0%B2%D0%B5%D1%80%D0%BA%D0%B8-%D0%B4%D0%B0%D0%BD%D0%BD%D1%8B%D1%85)
 
-5. Выполняется проверка, что введённый пароль совпадает с паролем для введённого логина (Проверка не выполняется: [EC-Business](https://github.com/tamagochy/tamagotchi/wiki/%D0%9E%D0%B1%D1%89%D0%B8%D0%B5-%D0%BE%D1%88%D0%B8%D0%B1%D0%BA%D0%B8#ec-business) с code = business.WrongPassword)
+4. Выполняется проверка, что пользователь не зарегистрирован, т.е. введённый логин отсутствует в базе данных (Проверка не выполняется: [EC-Business](https://github.com/tamagochy/tamagotchi/wiki/%D0%9E%D0%B1%D1%89%D0%B8%D0%B5-%D0%BE%D1%88%D0%B8%D0%B1%D0%BA%D0%B8#ec-business) с code = business.UserAlreadyExists)
 
-6. Генерируется токен доступа для пользователя. Формируется ответ вызывающей стороне c HTTP status 200:
-```
-{
-    "data": [
-        {
-            "token": <token.value>
-        }
-    ]
-}
-```
+5. Формируется ответ вызывающей стороне c HTTP status 200
 
 # sendpageaccess
 Метод, отправляющий пользователю на почту страницу восстановления доступа
@@ -104,9 +95,6 @@
 Выходные параметры:
 * "Ok"
 
-
-***
-
 # passwordrecovery
 Метод для обновления пароля
 
@@ -116,10 +104,3 @@
 
 Выходные параметры:
 * "Ok"
-
-***
-
-## Регулярное выражение для валидации адреса электронной почты
-```
-(?:[a-z0-9!#$%&'*+/=?^_`{|}~-]+(?:\.[a-z0-9!#$%&'*+/=?^_`{|}~-]+)*|"(?:[\x01-\x08\x0b\x0c\x0e-\x1f\x21\x23-\x5b\x5d-\x7f]|\\[\x01-\x09\x0b\x0c\x0e-\x7f])*")@(?:(?:[a-z0-9](?:[a-z0-9-]*[a-z0-9])?\.)+[a-z0-9](?:[a-z0-9-]*[a-z0-9])?|\[(?:(?:(2(5[0-5]|[0-4][0-9])|1[0-9][0-9]|[1-9]?[0-9]))\.){3}(?:(2(5[0-5]|[0-4][0-9])|1[0-9][0-9]|[1-9]?[0-9])|[a-z0-9-]*[a-z0-9]:(?:[\x01-\x08\x0b\x0c\x0e-\x1f\x21-\x5a\x53-\x7f]|\\[\x01-\x09\x0b\x0c\x0e-\x7f])+)\])
-```
