@@ -65,4 +65,4 @@
 
 4. Выполняется проверка, что пользователь не зарегистрирован, т.е. введённый логин отсутствует в базе данных (Проверка не выполняется: [EC-Business](https://github.com/tamagochy/tamagotchi/wiki/%D0%9E%D0%B1%D1%89%D0%B8%D0%B5-%D0%BE%D1%88%D0%B8%D0%B1%D0%BA%D0%B8#ec-business) с code = business.UserAlreadyExists)
 
-5. Формируется ответ вызывающей стороне c HTTP status 200
+5. Формируется ответ вызывающей стороне c HTTP status 201
