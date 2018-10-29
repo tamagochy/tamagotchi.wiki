@@ -30,9 +30,9 @@
 <tr><td>password</td><td>Длина пароля >= 8 и <= 24 символов</td><td>validation.Incorrect</td></tr>
 </table>
 
-4. Выполняется проверка, что пользователь зарегистрирован, т.е. введённый логин есть в базе данных (Проверка не выполняется: [EC-BadCredentials](https://github.com/tamagochy/tamagotchi/wiki/%D0%9E%D0%B1%D1%89%D0%B8%D0%B5-%D0%BE%D1%88%D0%B8%D0%B1%D0%BA%D0%B8#ec-badcredentials) с code = business.UserDoesNotExist)
+4. Выполняется проверка, что пользователь зарегистрирован, т.е. введённый логин есть в базе данных (Проверка не выполняется: [EC-BadCredentials](https://github.com/tamagochy/tamagotchi/wiki/%D0%9E%D0%B1%D1%89%D0%B8%D0%B5-%D0%BE%D1%88%D0%B8%D0%B1%D0%BA%D0%B8#ec-badcredentials))
 
-5. Выполняется проверка, что введённый пароль совпадает с паролем для введённого логина (Проверка не выполняется: [EC-BadCredentials](https://github.com/tamagochy/tamagotchi/wiki/%D0%9E%D0%B1%D1%89%D0%B8%D0%B5-%D0%BE%D1%88%D0%B8%D0%B1%D0%BA%D0%B8#ec-badcredentials) с code = business.WrongPassword)
+5. Выполняется проверка, что введённый пароль совпадает с паролем для введённого логина (Проверка не выполняется: [EC-BadCredentials](https://github.com/tamagochy/tamagotchi/wiki/%D0%9E%D0%B1%D1%89%D0%B8%D0%B5-%D0%BE%D1%88%D0%B8%D0%B1%D0%BA%D0%B8#ec-badcredentials))
 
 6. Генерируется токен доступа для пользователя. Формируется ответ вызывающей стороне c HTTP status 200:
 ```
