@@ -75,7 +75,7 @@
 <tr><td>passwordConfirm</td><td>Поле передано в запросе</td><td>validation.Missing</td></tr>
 <tr><td>passwordConfirm</td><td>Длина пароля >= 8 и <= 24 символов</td><td>validation.Incorrect</td></tr>
 <tr><td>email</td><td>Поле передано в запросе</td><td>validation.Missing</td></tr>
-<tr><td>email</td><td>Поле соответствует маске, описанной [регулярным выражением]()</td><td>validation.Incorrect</td></tr>
+<tr><td>email</td><td>Поле соответствует маске, описанной [Ссылка](https://github.com/tamagochy/tamagotchi/wiki/%D0%9C%D0%BA%D0%A1-Authorization#%D0%A0%D0%B5%D0%B3%D1%83%D0%BB%D1%8F%D1%80%D0%BD%D0%BE%D0%B5-%D0%B2%D1%8B%D1%80%D0%B0%D0%B6%D0%B5%D0%BD%D0%B8%D0%B5-%D0%B4%D0%BB%D1%8F-%D0%B2%D0%B0%D0%BB%D0%B8%D0%B4%D0%B0%D1%86%D0%B8%D0%B8-%D0%B0%D0%B4%D1%80%D0%B5%D1%81%D0%B0-%D1%8D%D0%BB%D0%B5%D0%BA%D1%82%D1%80%D0%BE%D0%BD%D0%BD%D0%BE%D0%B9-%D0%BF%D0%BE%D1%87%D1%82%D1%8B)</td><td>validation.Incorrect</td></tr>
 
 </table>
 
