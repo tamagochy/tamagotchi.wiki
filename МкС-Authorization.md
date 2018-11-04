@@ -70,7 +70,7 @@
 <table>
 <tr><th>Атрибут</th><th>Значение</th></tr>
 <tr><td>LOGIN</td><td>Значение request.body/login</td></tr>
-<tr><td>PASSWORD</td><td>Хешированное алгоритмом SHA-256 значение request.body/password</td></tr>
+<tr><td>PASSWORD</td><td>Шифрованное алгоритмом SHA-256 значение request.body/password</td></tr>
 <tr><td>EMAIL</td><td>Значение request.body/email</td></tr>
 </table>
 
@@ -94,18 +94,15 @@
 
 5. Генерируется ACCESS_TOKEN. 
 
-Строка состоящая из User.ID + текущее системное время, зашифрованная алгоритмом SHA-256.
+ACCESS_TOKEN представляет строку состоящую из User.ID + текущее системное время в миллисекундах. Строка шифруется алгоритмом SHA-256.
 
 6. Создаётся сущность RESTORE_ACCESS. 
 <table>
 <tr><th>Атрибут</th><th>Значение</th></tr>
-<tr><td>USER_ID</td><td>Значение ID найденного пользователя/login</td></tr>
+<tr><td>USER_ID</td><td>Значение ID найденного пользователя</td></tr>
 <tr><td>ACCESS_TOKEN</td><td>Значение сгенерированного ACCESS_TOKEN</td></tr>
-<tr><td>ACCESS_TOKEN_LIFE_TIME</td><td>Значение системного параметра ACCESS_TOKEN_LIFE_TIME</td></tr>
 <tr><td>ACCESS_TOKEN_CREATION_TIME</td><td>Текущее системное время</td></tr>
 </table>
-
-ACCESS_TOKEN_LIFE_TIME измеряется в секундах. Значение по умолчанию 300.
 
 7. Генерируется письмо следующего содержания:
 <логин пользователя>, вы запросили процедуру восстановления пароля в приложении "Уход за питомцем". Для продолжения восстановления пароля перейдите по ссылке <ссылка на страницу подтверждения восстановления пароля>. Если вы не запрашивали процедуру восстановления пароля, игнорируйте это письмо.
@@ -143,7 +140,7 @@ ACCESS_TOKEN_LIFE_TIME измеряется в секундах. Значени�
 }
 ```
 
-5. Выполняется проверка, что текущее системное время попадает в диапазон между ACCESS_TOKEN_CREATION_TIME и ACCESS_TOKEN_CREATION_TIME + ACCESS_TOKEN_LIFE_TIME. Неуспешная проверка ([EC-BadRequest](https://github.com/tamagochy/tamagotchi/wiki/%D0%9E%D0%B1%D1%89%D0%B8%D0%B5-%D0%BE%D1%88%D0%B8%D0%B1%D0%BA%D0%B8#ec-badrequest)) 
+5. Выполняется проверка, что текущее системное время попадает в диапазон между ACCESS_TOKEN_CREATION_TIME и ACCESS_TOKEN_CREATION_TIME + значение системного параметра ACCESS_TOKEN_LIFE_TIME. ACCESS_TOKEN_LIFE_TIME измеряется в секундах. Значение по умолчанию 300. Неуспешная проверка ([EC-BadRequest](https://github.com/tamagochy/tamagotchi/wiki/%D0%9E%D0%B1%D1%89%D0%B8%D0%B5-%D0%BE%D1%88%D0%B8%D0%B1%D0%BA%D0%B8#ec-badrequest)) 
 
 ```
 {
@@ -155,6 +152,25 @@ ACCESS_TOKEN_LIFE_TIME измеряется в секундах. Значени�
 }
 ```
 
-6. Текущий пользовательский пароль заменяется на переданный в запросе хешированный SHA-256 ```request.body.newPassword```
+6. Текущий пользовательский пароль заменяется на переданное в запросе шифрованное SHA-256 значение ```request.body.newPassword```
 
 7. Формируется ответ вызывающей стороне c HTTP status 200.
+
+# Структура и содержание таблиц
+## Структура таблицы USER 
+<table>
+<tr><th>Название атрибута</th><th>Тип</th><th>Опции</th></tr>
+<tr><td>ID</td><td>BIGSERIAL</td><td>PRIMARY KEY</td></tr>
+<tr><td>LOGIN</td><td>varchar(24)</td><td>NOT NULL</td></tr>
+<tr><td>PASSWORD</td><td>varchar(24)</td><td>NOT NULL</td></tr>
+<tr><td>EMAIL</td><td>varchar(100)</td><td>NOT NULL</td></tr>
+</table>
+
+## Структура таблицы RESTORE_ACCESS
+<table>
+<tr><th>Название атрибута</th><th>Тип</th><th>Опции</th></tr>
+<tr><td>ID</td><td>BIGSERIAL</td><td>PRIMARY KEY</td></tr>
+<tr><td>USER_ID</td><td>BIGSERIAL</td><td>FORIEGN KEY</td></tr>
+<tr><td>ACCESS_TOKEN</td><td>varchar(64)</td><td>NOT NULL</td></tr>
+<tr><td>ACCESS_TOKEN_CREATION_TIME</td><td>Date</td><td>NOT NULL</td></tr>
+</table>
