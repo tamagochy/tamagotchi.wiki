@@ -30,7 +30,7 @@
 <tr><td>password</td><td>Длина пароля >= 8 и <= 24 символов</td><td>validation.Incorrect</td></tr>
 </table>
 
-4. Выполняется проверка, что пользователь зарегистрирован, т.е. введённый логин есть в базе данных (Проверка не выполняется: [EC-BadCredentials](https://github.com/tamagochy/tamagotchi/wiki/%D0%9E%D0%B1%D1%89%D0%B8%D0%B5-%D0%BE%D1%88%D0%B8%D0%B1%D0%BA%D0%B8#ec-badcredentials))
+4. Выполняется проверка, что пользователь с указанными логином есть в базе данных  (Проверка не выполняется: [EC-BadCredentials](https://github.com/tamagochy/tamagotchi/wiki/%D0%9E%D0%B1%D1%89%D0%B8%D0%B5-%D0%BE%D1%88%D0%B8%D0%B1%D0%BA%D0%B8#ec-badcredentials))
 
 5. Выполняется проверка, что введённый пароль совпадает с паролем для введённого логина (Проверка не выполняется: [EC-BadCredentials](https://github.com/tamagochy/tamagotchi/wiki/%D0%9E%D0%B1%D1%89%D0%B8%D0%B5-%D0%BE%D1%88%D0%B8%D0%B1%D0%BA%D0%B8#ec-badcredentials))
 
@@ -63,6 +63,50 @@
 
 [Регулярное выражение для проверки адреса электронной почты](https://github.com/tamagochy/tamagotchi/wiki/%D0%90%D0%BB%D0%B3%D0%BE%D1%80%D0%B8%D1%82%D0%BC%D1%8B-%D0%BF%D1%80%D0%BE%D0%B2%D0%B5%D1%80%D0%BA%D0%B8-%D0%B4%D0%B0%D0%BD%D0%BD%D1%8B%D1%85)
 
-4. Выполняется проверка, что пользователь не зарегистрирован, т.е. введённый логин отсутствует в базе данных (Проверка не выполняется: [EC-Business](https://github.com/tamagochy/tamagotchi/wiki/%D0%9E%D0%B1%D1%89%D0%B8%D0%B5-%D0%BE%D1%88%D0%B8%D0%B1%D0%BA%D0%B8#ec-business) с code = business.UserAlreadyExists)
+4. Выполняется проверка, что пользователь с указанными логином и адресом электронной почты отсутствует в базе данных (Проверка не выполняется: [EC-Business](https://github.com/tamagochy/tamagotchi/wiki/%D0%9E%D0%B1%D1%89%D0%B8%D0%B5-%D0%BE%D1%88%D0%B8%D0%B1%D0%BA%D0%B8#ec-business) с code = business.UserAlreadyExists)
 
-5. Формируется ответ вызывающей стороне c HTTP status 201
+5. Создается новая сущность user (EC-Exception):
+
+<table>
+<tr><th>Атрибут</th><th>Значение</th></tr>
+<tr><td>LOGIN</td><td>Значение request.body/login</td></tr>
+<tr><td>PASSWORD</td><td>Значение request.body/password</td></tr>
+<tr><td>EMAIL</td><td>Значение request.body/password</td></tr>
+<tr><td>PET</td><td>null</td></tr>
+</table>
+
+6. Формируется ответ вызывающей стороне c HTTP status 201
+
+## restoreAccess
+Назначение: восстановление доступа пользователя к системе
+
+Пользователь может восстановить доступ к учётной записи используя логин или адрес электронной почты, которые были указаны при регистрации.
+
+### Основной сценарий 
+1. Источник выполняет запрос.
+2. Выполняется проверка параметра запроса на соответствие протоколу ([EC-BadRequest](https://github.com/tamagochy/tamagotchi/wiki/%D0%9E%D0%B1%D1%89%D0%B8%D0%B5-%D0%BE%D1%88%D0%B8%D0%B1%D0%BA%D0%B8#ec-badrequest)).
+3. Выполняется валидация переданного значения в соответствии со следующими правилами ([EC-Validation](https://github.com/tamagochy/tamagotchi/wiki/%D0%9E%D0%B1%D1%89%D0%B8%D0%B5-%D0%BE%D1%88%D0%B8%D0%B1%D0%BA%D0%B8#ec-validation)):
+<table>
+<tr><th>Параметр</th><th>Описание проверки</th><th>Код ошибки</th></tr>
+<tr><td>userIdentityData</td><td>Поле передано в запросе</td><td>validation.Missing</td></tr>
+<tr><td>userIdentityData</td><td>!= null</td><td>validation.Incorrect</td></tr>
+</table>
+
+4. Переданное значение может быть как и логином, так и адресом электронной почты. Выполняется поиск пользователя в базе данных, используя userIdentityData в качестве логина или пароля. Если пользователь не найден ([EC-NotFound](https://github.com/tamagochy/tamagotchi/wiki/%D0%9E%D0%B1%D1%89%D0%B8%D0%B5-%D0%BE%D1%88%D0%B8%D0%B1%D0%BA%D0%B8#ec-notfound)).
+
+5. Генерируется ACCESS_TOKEN (состоящий из 4 цифр)
+
+6. Создаётся сущность RESTORE_ACCESS. 
+<table>
+<tr><th>Атрибут</th><th>Значение</th></tr>
+<tr><td>USER_ID</td><td>Значение ID найденного пользователя/login</td></tr>
+<tr><td>ACCESS_TOKEN</td><td>Значение сгенерированного ACCESS_TOKEN</td></tr>
+<tr><td>ACCESS_TOKEN_LIFE_TIME</td><td>Значение системного параметра ACCESS_TOKEN_LIFE_TIME</td></tr>
+<tr><td>ACCESS_TOKEN_CREATION_TIME</td><td>Текущее системное время</td></tr>
+</table>
+
+7. Генерируется письмо следующего содержания:
+<логин пользователя>, вы запросили процедуру восстановления пароля в приложении "Уход за питомцем". Для продолжения восстановления пароля перейдите по ссылке <ссылка на страницу подтверждения восстановления пароля>. Если вы не запрашивали процедуру восстановления пароля, игнорируйте это письмо.
+После генерации письмо отправляется по адресу электронной почты, указанному пользователем при регистрации.
+
+8. Формируется ответ вызывающей стороне c HTTP status 200.
