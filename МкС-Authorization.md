@@ -94,7 +94,9 @@
 
 4. Переданное значение может быть как и логином, так и адресом электронной почты. Выполняется поиск пользователя в базе данных, используя userIdentityData в качестве логина или пароля. Если пользователь не найден ([EC-NotFound](https://github.com/tamagochy/tamagotchi/wiki/%D0%9E%D0%B1%D1%89%D0%B8%D0%B5-%D0%BE%D1%88%D0%B8%D0%B1%D0%BA%D0%B8#ec-notfound)).
 
-5. Генерируется ACCESS_TOKEN (состоящий из 4 цифр)
+5. Генерируется ACCESS_TOKEN. 
+
+Строка состоящая из User.ID + текущее системное время, зашифрованная алгоритмом SHA-256.
 
 6. Создаётся сущность RESTORE_ACCESS. 
 <table>
@@ -110,3 +112,45 @@
 После генерации письмо отправляется по адресу электронной почты, указанному пользователем при регистрации.
 
 8. Формируется ответ вызывающей стороне c HTTP status 200.
+
+## restoreAccessConfirm
+Назначение: подтверждение восстановления доступа пользователя к системе
+
+### Основной сценарий 
+1. Источник выполняет запрос.
+2. Выполняется проверка параметра запроса на соответствие протоколу ([EC-BadRequest](https://github.com/tamagochy/tamagotchi/wiki/%D0%9E%D0%B1%D1%89%D0%B8%D0%B5-%D0%BE%D1%88%D0%B8%D0%B1%D0%BA%D0%B8#ec-badrequest)).
+3. Выполняется валидация переданного значения в соответствии со следующими правилами ([EC-Validation](https://github.com/tamagochy/tamagotchi/wiki/%D0%9E%D0%B1%D1%89%D0%B8%D0%B5-%D0%BE%D1%88%D0%B8%D0%B1%D0%BA%D0%B8#ec-validation)):
+<table>
+<tr><th>Параметр</th><th>Описание проверки</th><th>Код ошибки</th></tr>
+<tr><td>accessToken</td><td>Поле передано в запросе</td><td>validation.Missing</td></tr>
+<tr><td>accessToken</td><td>Длина токена == 64 символа</td><td>validation.Incorrect</td></tr>
+<tr><td>newPassword</td><td>Поле передано в запросе</td><td>validation.Missing</td></tr>
+<tr><td>newPassword</td><td>Длина пароля >= 8 и <= 24 символов</td><td>validation.Incorrect</td></tr>
+<tr><td>newPasswordConfirm</td><td>Поле передано в запросе</td><td>validation.Missing</td></tr>
+<tr><td>newPasswordConfirm</td><td>Длина пароля >= 8 и <= 24 символов</td><td>validation.Incorrect</td></tr>
+<tr><td>newPassword и newPasswordConfirm</td><td>Поля newPassword и newPasswordConfirm совпадают</td><td>validation.Incorrect</td></tr>
+</table>
+
+4. Выполняется поиск токена для с переданным значением ```request.body.accessToken```. Токен не найден ([EC-BadRequest](https://github.com/tamagochy/tamagotchi/wiki/%D0%9E%D0%B1%D1%89%D0%B8%D0%B5-%D0%BE%D1%88%D0%B8%D0%B1%D0%BA%D0%B8#ec-badrequest))
+
+{
+    errors: [
+        {
+            "code":"accessToken.Incorrect"
+        }
+    ]
+}
+
+5. Выполняется проверка, что текущее системное время попадает в диапазон между ACCESS_TOKEN_CREATION_TIME и ACCESS_TOKEN_CREATION_TIME + ACCESS_TOKEN_LIFE_TIME. Неуспешная проверка ([EC-BadRequest](https://github.com/tamagochy/tamagotchi/wiki/%D0%9E%D0%B1%D1%89%D0%B8%D0%B5-%D0%BE%D1%88%D0%B8%D0%B1%D0%BA%D0%B8#ec-badrequest)) 
+
+{
+    errors: [
+        {
+            "code":"accessToken.Expired"
+        }
+    ]
+}
+
+6. Текущий пользовательский пароль заменяется на переданный в запросе. ```request.body.newPassword```
+
+7. Формируется ответ вызывающей стороне c HTTP status 200.
