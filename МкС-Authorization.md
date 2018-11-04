@@ -92,24 +92,25 @@
 
 4. Переданное значение может быть как и логином, так и адресом электронной почты. Выполняется поиск пользователя в базе данных, используя userIdentityData в качестве логина или адреса электронной почты. Если пользователь не найден ([EC-NotFound](https://github.com/tamagochy/tamagotchi/wiki/%D0%9E%D0%B1%D1%89%D0%B8%D0%B5-%D0%BE%D1%88%D0%B8%D0%B1%D0%BA%D0%B8#ec-notfound)).
 
-5. Генерируется ACCESS_TOKEN. 
+5. Генерируется код подтверждения. 
 
-ACCESS_TOKEN представляет строку зашифрованную алгоритмом bcrypt состоящую из User.ID + текущее системное время в миллисекундах. Количество итераций (rounds), используемых при шифровании 4.
+Код подтверждения представляет строку зашифрованную алгоритмом bcrypt состоящую из User.ID + текущее системное время в миллисекундах. Количество итераций (rounds), используемых при шифровании 4.
 
-6. Создаётся сущность RESTORE_ACCESS. 
+6. Создаётся сущность CONFIRMATION_CODE. 
 <table>
 <tr><th>Атрибут</th><th>Значение</th></tr>
 <tr><td>USER_ID</td><td>Значение ID найденного пользователя</td></tr>
-<tr><td>VALUE</td><td>Значение сгенерированного ACCESS_TOKEN</td></tr>
+<tr><td>VALUE</td><td>Значение сгенерированного кода подтверждения</td></tr>
 <tr><td>CREATION_TIME</td><td>Текущее системное время</td></tr>
 <tr><td>ACTIVE</td><td>TRUE</td></tr>
 </table>
 
 7. Генерируется письмо следующего содержания:
 
-> <USER.LOGIN>, вы запросили процедуру восстановления пароля в приложении "Уход за питомцем". Для продолжения восстановления пароля перейдите по ссылке <APPLICATION_URL>/restoreAccessConfirm и введите <ACCESS_TOKEN> в соответствующее поле. Если вы не запрашивали процедуру восстановления пароля, пожалуйста, игнорируйте это письмо.
+> <USER.LOGIN>, вы запросили процедуру восстановления пароля в приложении "Уход за питомцем". Для продолжения восстановления пароля перейдите по ссылке <APPLICATION_URL>/restoreAccessConfirm/?confirmationCodeValue=<код подтверждения>. Если вы не запрашивали процедуру восстановления пароля, пожалуйста, игнорируйте это письмо.
 
 После генерации письмо отправляется по адресу электронной почты, указанному пользователем при регистрации.
+При переходе на страницу подтверждения восстановления пароля значение из параметра запроса confirmationCode подставляется в соответствующее поле формы подтверждения пароля. 
 
 8. Формируется ответ вызывающей стороне c HTTP status 200.
 
@@ -122,8 +123,8 @@ ACCESS_TOKEN представляет строку зашифрованную а
 3. Выполняется валидация переданного значения в соответствии со следующими правилами ([EC-Validation](https://github.com/tamagochy/tamagotchi/wiki/%D0%9E%D0%B1%D1%89%D0%B8%D0%B5-%D0%BE%D1%88%D0%B8%D0%B1%D0%BA%D0%B8#ec-validation)):
 <table>
 <tr><th>Параметр</th><th>Описание проверки</th><th>Код ошибки</th></tr>
-<tr><td>accessToken</td><td>Поле передано в запросе</td><td>validation.Missing</td></tr>
-<tr><td>accessToken</td><td>Длина токена == 64 символа</td><td>validation.Incorrect</td></tr>
+<tr><td>confirmationCodeValue</td><td>Поле передано в запросе</td><td>validation.Missing</td></tr>
+<tr><td>confirmationCodeValue</td><td>Длина кода подтверждения == 64 символа</td><td>validation.Incorrect</td></tr>
 <tr><td>newPassword</td><td>Поле передано в запросе</td><td>validation.Missing</td></tr>
 <tr><td>newPassword</td><td>Длина пароля >= 8 и <= 24 символов</td><td>validation.Incorrect</td></tr>
 <tr><td>newPasswordConfirm</td><td>Поле передано в запросе</td><td>validation.Missing</td></tr>
@@ -131,37 +132,37 @@ ACCESS_TOKEN представляет строку зашифрованную а
 <tr><td>newPassword и newPasswordConfirm</td><td>Поля newPassword и newPasswordConfirm совпадают</td><td>validation.Incorrect</td></tr>
 </table>
 
-4. Выполняется поиск токена в таблице `RESTORE_ACCESS` по полю `VALUE`, используя значение ```request.body.accessToken```. Токен не найден ([EC-BadRequest](https://github.com/tamagochy/tamagotchi/wiki/%D0%9E%D0%B1%D1%89%D0%B8%D0%B5-%D0%BE%D1%88%D0%B8%D0%B1%D0%BA%D0%B8#ec-badrequest))
+4. Выполняется поиск кода подтверждения в таблице `CONFIRMATION_CODE` по полю `VALUE`, используя значение ```request.body.confirmationCodeValue```. Код подтверждения не найден ([EC-BadRequest](https://github.com/tamagochy/tamagotchi/wiki/%D0%9E%D0%B1%D1%89%D0%B8%D0%B5-%D0%BE%D1%88%D0%B8%D0%B1%D0%BA%D0%B8#ec-badrequest))
 
 ```
 {
     errors: [
         {
-            "code":"accessToken.Incorrect"
+            "code":"confirmationCode.Incorrect"
         }
     ]
 }
 ```
 
-5. Выполняется проверка, что токен не использован для восстановления `RESTORE_ACCESS.ACTIVE != FALSE`. Проверка не пройдена ([EC-Business](https://github.com/tamagochy/tamagotchi/wiki/%D0%9E%D0%B1%D1%89%D0%B8%D0%B5-%D0%BE%D1%88%D0%B8%D0%B1%D0%BA%D0%B8#ec-business)) 
+5. Выполняется проверка, что код подтверждения не использован для восстановления `CONFIRMATION_CODE.ACTIVE != FALSE`. Проверка не пройдена ([EC-Business](https://github.com/tamagochy/tamagotchi/wiki/%D0%9E%D0%B1%D1%89%D0%B8%D0%B5-%D0%BE%D1%88%D0%B8%D0%B1%D0%BA%D0%B8#ec-business)) 
 
 ```
 {
     errors: [
         {
-            "code":"accessToken.Inactive"
+            "code":"confirmationCode.Inactive"
         }
     ]
 }
 ```
 
-6. Выполняется проверка, что для найденного токена текущее системное время попадает в диапазон между `CREATION_TIME` и `CREATION_TIME` + значение системного параметра `ACCESS_TOKEN_LIFE_TIME`. `ACCESS_TOKEN_LIFE_TIME` измеряется в секундах. Значение по умолчанию 300. Неуспешная проверка ([EC-Business](https://github.com/tamagochy/tamagotchi/wiki/%D0%9E%D0%B1%D1%89%D0%B8%D0%B5-%D0%BE%D1%88%D0%B8%D0%B1%D0%BA%D0%B8#ec-business)) 
+6. Выполняется проверка, что для найденного кода подтверждения текущее системное время попадает в диапазон между `CREATION_TIME` и `CREATION_TIME` + значение системного параметра `CONFIRMATION_CODE_LIFE_TIME`. `CONFIRMATION_CODE_LIFE_TIME` измеряется в секундах. Значение по умолчанию 300. Неуспешная проверка ([EC-Business](https://github.com/tamagochy/tamagotchi/wiki/%D0%9E%D0%B1%D1%89%D0%B8%D0%B5-%D0%BE%D1%88%D0%B8%D0%B1%D0%BA%D0%B8#ec-business)) 
 
 ```
 {
     errors: [
         {
-            "code":"accessToken.Expired"
+            "code":"confirmationCode.Expired"
         }
     ]
 }
@@ -169,7 +170,7 @@ ACCESS_TOKEN представляет строку зашифрованную а
 
 7. Текущий пользовательский пароль заменяется на переданное в запросе шифрованное алгоритмом bcrypt значение ```request.body.newPassword```
 
-8. Полю `ACTIVE` текущего токена присваивается значение `FALSE`.
+8. Полю `ACTIVE` текущего кода подтверждения присваивается значение `FALSE`.
 
 9. Формируется ответ вызывающей стороне c HTTP status 200.
 
@@ -183,7 +184,7 @@ ACCESS_TOKEN представляет строку зашифрованную а
 <tr><td>EMAIL</td><td>varchar(100)</td><td>NOT NULL</td></tr>
 </table>
 
-## Структура таблицы RESTORE_ACCESS
+## Структура таблицы CONFIRMATION_CODE
 <table>
 <tr><th>Название атрибута</th><th>Тип</th><th>Опции</th></tr>
 <tr><td>ID</td><td>BIGSERIAL</td><td>PRIMARY KEY</td></tr>
@@ -194,6 +195,6 @@ ACCESS_TOKEN представляет строку зашифрованную а
 </table>
 
 ## Системные параметры
-`ACCESS_TOKEN_LIFE_TIME` время жизни токена. Хранится в файле конфигурации для микросервиса. Измеряется в секундах. Значение по умолчанию 300.
+`CONFIRMATION_CODE_LIFE_TIME` время жизни кода подтверждения. Хранится в файле конфигурации для микросервиса. Измеряется в секундах. Значение по умолчанию 300.
 
 `APPLICATION_URL` корневой адрес приложения. Хранится в файле конфигурации для микросервиса.
