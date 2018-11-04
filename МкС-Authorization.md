@@ -88,7 +88,6 @@
 <table>
 <tr><th>Параметр</th><th>Описание проверки</th><th>Код ошибки</th></tr>
 <tr><td>userIdentityData</td><td>Поле передано в запросе</td><td>validation.Missing</td></tr>
-<tr><td>userIdentityData</td><td>!= null</td><td>validation.Incorrect</td></tr>
 </table>
 
 4. Переданное значение может быть как и логином, так и адресом электронной почты. Выполняется поиск пользователя в базе данных, используя userIdentityData в качестве логина или адреса электронной почты. Если пользователь не найден ([EC-NotFound](https://github.com/tamagochy/tamagotchi/wiki/%D0%9E%D0%B1%D1%89%D0%B8%D0%B5-%D0%BE%D1%88%D0%B8%D0%B1%D0%BA%D0%B8#ec-notfound)).
