@@ -100,8 +100,9 @@ ACCESS_TOKEN представляет строку зашифрованную а
 <table>
 <tr><th>Атрибут</th><th>Значение</th></tr>
 <tr><td>USER_ID</td><td>Значение ID найденного пользователя</td></tr>
-<tr><td>ACCESS_TOKEN</td><td>Значение сгенерированного ACCESS_TOKEN</td></tr>
-<tr><td>ACCESS_TOKEN_CREATION_TIME</td><td>Текущее системное время</td></tr>
+<tr><td>VALUE</td><td>Значение сгенерированного ACCESS_TOKEN</td></tr>
+<tr><td>CREATION_TIME</td><td>Текущее системное время</td></tr>
+<tr><td>ACTIVE</td><td>TRUE</td></tr>
 </table>
 
 7. Генерируется письмо следующего содержания:
@@ -131,7 +132,7 @@ ACCESS_TOKEN представляет строку зашифрованную а
 <tr><td>newPassword и newPasswordConfirm</td><td>Поля newPassword и newPasswordConfirm совпадают</td><td>validation.Incorrect</td></tr>
 </table>
 
-4. Выполняется поиск токена в таблице `RESTORE_ACCESS` по полю `ACCESS_TOKEN`, используя значение ```request.body.accessToken```. Токен не найден ([EC-BadRequest](https://github.com/tamagochy/tamagotchi/wiki/%D0%9E%D0%B1%D1%89%D0%B8%D0%B5-%D0%BE%D1%88%D0%B8%D0%B1%D0%BA%D0%B8#ec-badrequest))
+4. Выполняется поиск токена в таблице `RESTORE_ACCESS` по полю `VALUE`, используя значение ```request.body.accessToken```. Токен не найден ([EC-BadRequest](https://github.com/tamagochy/tamagotchi/wiki/%D0%9E%D0%B1%D1%89%D0%B8%D0%B5-%D0%BE%D1%88%D0%B8%D0%B1%D0%BA%D0%B8#ec-badrequest))
 
 ```
 {
@@ -143,7 +144,19 @@ ACCESS_TOKEN представляет строку зашифрованную а
 }
 ```
 
-5. Выполняется проверка, что для найденного токена текущее системное время попадает в диапазон между ACCESS_TOKEN_CREATION_TIME и ACCESS_TOKEN_CREATION_TIME + значение системного параметра ACCESS_TOKEN_LIFE_TIME. ACCESS_TOKEN_LIFE_TIME измеряется в секундах. Значение по умолчанию 300. Неуспешная проверка ([EC-BadRequest](https://github.com/tamagochy/tamagotchi/wiki/%D0%9E%D0%B1%D1%89%D0%B8%D0%B5-%D0%BE%D1%88%D0%B8%D0%B1%D0%BA%D0%B8#ec-badrequest)) 
+5. Выполняется проверка, что токен не использован для восстановления `RESTORE_ACCESS.ACTIVE != FALSE`. Проверка не пройдена ([EC-Business](https://github.com/tamagochy/tamagotchi/wiki/%D0%9E%D0%B1%D1%89%D0%B8%D0%B5-%D0%BE%D1%88%D0%B8%D0%B1%D0%BA%D0%B8#ec-business)) 
+
+```
+{
+    errors: [
+        {
+            "code":"accessToken.Inactive"
+        }
+    ]
+}
+```
+
+6. Выполняется проверка, что для найденного токена текущее системное время попадает в диапазон между `CREATION_TIME` и `CREATION_TIME` + значение системного параметра `ACCESS_TOKEN_LIFE_TIME`. `ACCESS_TOKEN_LIFE_TIME` измеряется в секундах. Значение по умолчанию 300. Неуспешная проверка ([EC-Business](https://github.com/tamagochy/tamagotchi/wiki/%D0%9E%D0%B1%D1%89%D0%B8%D0%B5-%D0%BE%D1%88%D0%B8%D0%B1%D0%BA%D0%B8#ec-business)) 
 
 ```
 {
@@ -155,9 +168,9 @@ ACCESS_TOKEN представляет строку зашифрованную а
 }
 ```
 
-6. Текущий пользовательский пароль заменяется на переданное в запросе шифрованное SHA-256 значение ```request.body.newPassword```
+7. Текущий пользовательский пароль заменяется на переданное в запросе шифрованное SHA-256 значение ```request.body.newPassword```
 
-7. Формируется ответ вызывающей стороне c HTTP status 200.
+8. Формируется ответ вызывающей стороне c HTTP status 200.
 
 # Структура и содержание таблиц
 ## Структура таблицы USER 
@@ -174,6 +187,7 @@ ACCESS_TOKEN представляет строку зашифрованную а
 <tr><th>Название атрибута</th><th>Тип</th><th>Опции</th></tr>
 <tr><td>ID</td><td>BIGSERIAL</td><td>PRIMARY KEY</td></tr>
 <tr><td>USER_ID</td><td>BIGSERIAL</td><td>FOREIGN KEY (USER_ID) REFERENCES USER(ID)</td></tr>
-<tr><td>ACCESS_TOKEN</td><td>varchar(64)</td><td>NOT NULL</td></tr>
-<tr><td>ACCESS_TOKEN_CREATION_TIME</td><td>Date</td><td>NOT NULL</td></tr>
+<tr><td>VALUE</td><td>varchar(64)</td><td>NOT NULL</td></tr>
+<tr><td>CREATION_TIME</td><td>Date</td><td>NOT NULL</td></tr>
+<tr><td>ACTIVE</td><td>Boolean</td><td>NOT NULL</td></tr>
 </table>
