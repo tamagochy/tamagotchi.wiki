@@ -173,7 +173,7 @@ ACCESS_TOKEN представляет строку зашифрованную а
 <table>
 <tr><th>Название атрибута</th><th>Тип</th><th>Опции</th></tr>
 <tr><td>ID</td><td>BIGSERIAL</td><td>PRIMARY KEY</td></tr>
-<tr><td>USER_ID</td><td>BIGSERIAL</td><td>FORIEGN KEY</td></tr>
+<tr><td>USER_ID</td><td>BIGSERIAL</td><td>FOREIGN KEY (USER_ID) REFERENCES USER(ID)</td></tr>
 <tr><td>ACCESS_TOKEN</td><td>varchar(64)</td><td>NOT NULL</td></tr>
 <tr><td>ACCESS_TOKEN_CREATION_TIME</td><td>Date</td><td>NOT NULL</td></tr>
 </table>
