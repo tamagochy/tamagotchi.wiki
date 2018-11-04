@@ -127,9 +127,9 @@
 <tr><td>confirmationCodeValue</td><td>Длина кода подтверждения == 64 символа</td><td>validation.Incorrect</td></tr>
 <tr><td>newPassword</td><td>Поле передано в запросе</td><td>validation.Missing</td></tr>
 <tr><td>newPassword</td><td>Длина пароля >= 8 и <= 24 символов</td><td>validation.Incorrect</td></tr>
-<tr><td>newPasswordConfirm</td><td>Поле передано в запросе</td><td>validation.Missing</td></tr>
-<tr><td>newPasswordConfirm</td><td>Длина пароля >= 8 и <= 24 символов</td><td>validation.Incorrect</td></tr>
-<tr><td>newPassword и newPasswordConfirm</td><td>Поля newPassword и newPasswordConfirm совпадают</td><td>validation.Incorrect</td></tr>
+<tr><td>repeatedNewPassword</td><td>Поле передано в запросе</td><td>validation.Missing</td></tr>
+<tr><td>repeatedNewPassword</td><td>Длина пароля >= 8 и <= 24 символов</td><td>validation.Incorrect</td></tr>
+<tr><td>newPassword и repeatedNewPassword</td><td>Поля newPassword и repeatedNewPasswordсовпадают</td><td>validation.Incorrect</td></tr>
 </table>
 
 4. Выполняется поиск кода подтверждения в таблице `CONFIRMATION_CODE` по полю `VALUE`, используя значение ```request.body.confirmationCodeValue```. Код подтверждения не найден ([EC-BadRequest](https://github.com/tamagochy/tamagotchi/wiki/%D0%9E%D0%B1%D1%89%D0%B8%D0%B5-%D0%BE%D1%88%D0%B8%D0%B1%D0%BA%D0%B8#ec-badrequest))
