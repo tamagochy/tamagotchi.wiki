@@ -70,9 +70,8 @@
 <table>
 <tr><th>Атрибут</th><th>Значение</th></tr>
 <tr><td>LOGIN</td><td>Значение request.body/login</td></tr>
-<tr><td>PASSWORD</td><td>Значение request.body/password</td></tr>
+<tr><td>PASSWORD</td><td>Хешированное алгоритмом SHA-256 значение request.body/password</td></tr>
 <tr><td>EMAIL</td><td>Значение request.body/email</td></tr>
-<tr><td>PET</td><td>null</td></tr>
 </table>
 
 6. Формируется ответ вызывающей стороне c HTTP status 201
@@ -157,6 +156,6 @@ ACCESS_TOKEN_LIFE_TIME измеряется в секундах. Значени�
 }
 ```
 
-6. Текущий пользовательский пароль заменяется на переданный в запросе ```request.body.newPassword```
+6. Текущий пользовательский пароль заменяется на переданный в запросе хешированный SHA-256 ```request.body.newPassword```
 
 7. Формируется ответ вызывающей стороне c HTTP status 200.
