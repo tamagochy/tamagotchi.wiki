@@ -105,7 +105,10 @@ ACCESS_TOKEN представляет строку зашифрованную а
 </table>
 
 7. Генерируется письмо следующего содержания:
-<логин пользователя>, вы запросили процедуру восстановления пароля в приложении "Уход за питомцем". Для продолжения восстановления пароля перейдите по ссылке <адрес развёрнутого приложения>/restoreAccessConfirm. Если вы не запрашивали процедуру восстановления пароля, игнорируйте это письмо.
+
+> <логин пользователя>, вы запросили процедуру восстановления пароля в приложении "Уход за питомцем". Для продолжения восстановления пароля перейдите по ссылке <адрес развёрнутого приложения>/restoreAccessConfirm. Если вы не запрашивали процедуру восстановления пароля, пожалуйста, игнорируйте это письмо.
+
+
 После генерации письмо отправляется по адресу электронной почты, указанному пользователем при регистрации.
 
 8. Формируется ответ вызывающей стороне c HTTP status 200.
@@ -128,7 +131,7 @@ ACCESS_TOKEN представляет строку зашифрованную а
 <tr><td>newPassword и newPasswordConfirm</td><td>Поля newPassword и newPasswordConfirm совпадают</td><td>validation.Incorrect</td></tr>
 </table>
 
-4. Выполняется поиск токена для с переданным значением ```request.body.accessToken```. Токен не найден ([EC-BadRequest](https://github.com/tamagochy/tamagotchi/wiki/%D0%9E%D0%B1%D1%89%D0%B8%D0%B5-%D0%BE%D1%88%D0%B8%D0%B1%D0%BA%D0%B8#ec-badrequest))
+4. Выполняется поиск токена в таблице `RESTORE_ACCESS` по полю `ACCESS_TOKEN`, используя значение ```request.body.accessToken```. Токен не найден ([EC-BadRequest](https://github.com/tamagochy/tamagotchi/wiki/%D0%9E%D0%B1%D1%89%D0%B8%D0%B5-%D0%BE%D1%88%D0%B8%D0%B1%D0%BA%D0%B8#ec-badrequest))
 
 ```
 {
@@ -140,7 +143,7 @@ ACCESS_TOKEN представляет строку зашифрованную а
 }
 ```
 
-5. Выполняется проверка, что текущее системное время попадает в диапазон между ACCESS_TOKEN_CREATION_TIME и ACCESS_TOKEN_CREATION_TIME + значение системного параметра ACCESS_TOKEN_LIFE_TIME. ACCESS_TOKEN_LIFE_TIME измеряется в секундах. Значение по умолчанию 300. Неуспешная проверка ([EC-BadRequest](https://github.com/tamagochy/tamagotchi/wiki/%D0%9E%D0%B1%D1%89%D0%B8%D0%B5-%D0%BE%D1%88%D0%B8%D0%B1%D0%BA%D0%B8#ec-badrequest)) 
+5. Выполняется проверка, что для найденного токена текущее системное время попадает в диапазон между ACCESS_TOKEN_CREATION_TIME и ACCESS_TOKEN_CREATION_TIME + значение системного параметра ACCESS_TOKEN_LIFE_TIME. ACCESS_TOKEN_LIFE_TIME измеряется в секундах. Значение по умолчанию 300. Неуспешная проверка ([EC-BadRequest](https://github.com/tamagochy/tamagotchi/wiki/%D0%9E%D0%B1%D1%89%D0%B8%D0%B5-%D0%BE%D1%88%D0%B8%D0%B1%D0%BA%D0%B8#ec-badrequest)) 
 
 ```
 {
