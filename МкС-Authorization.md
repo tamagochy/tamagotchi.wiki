@@ -71,7 +71,7 @@
 <tr><th>Атрибут</th><th>Значение</th></tr>
 <tr><td>LOGIN</td><td>Значение request.body/login</td></tr>
 <tr><td>PASSWORD</td><td>Значение request.body/password</td></tr>
-<tr><td>EMAIL</td><td>Значение request.body/password</td></tr>
+<tr><td>EMAIL</td><td>Значение request.body/email</td></tr>
 <tr><td>PET</td><td>null</td></tr>
 </table>
 
@@ -92,7 +92,7 @@
 <tr><td>userIdentityData</td><td>!= null</td><td>validation.Incorrect</td></tr>
 </table>
 
-4. Переданное значение может быть как и логином, так и адресом электронной почты. Выполняется поиск пользователя в базе данных, используя userIdentityData в качестве логина или пароля. Если пользователь не найден ([EC-NotFound](https://github.com/tamagochy/tamagotchi/wiki/%D0%9E%D0%B1%D1%89%D0%B8%D0%B5-%D0%BE%D1%88%D0%B8%D0%B1%D0%BA%D0%B8#ec-notfound)).
+4. Переданное значение может быть как и логином, так и адресом электронной почты. Выполняется поиск пользователя в базе данных, используя userIdentityData в качестве логина или адреса электронной почты. Если пользователь не найден ([EC-NotFound](https://github.com/tamagochy/tamagotchi/wiki/%D0%9E%D0%B1%D1%89%D0%B8%D0%B5-%D0%BE%D1%88%D0%B8%D0%B1%D0%BA%D0%B8#ec-notfound)).
 
 5. Генерируется ACCESS_TOKEN. 
 
@@ -133,6 +133,7 @@
 
 4. Выполняется поиск токена для с переданным значением ```request.body.accessToken```. Токен не найден ([EC-BadRequest](https://github.com/tamagochy/tamagotchi/wiki/%D0%9E%D0%B1%D1%89%D0%B8%D0%B5-%D0%BE%D1%88%D0%B8%D0%B1%D0%BA%D0%B8#ec-badrequest))
 
+```
 {
     errors: [
         {
@@ -140,9 +141,11 @@
         }
     ]
 }
+```
 
 5. Выполняется проверка, что текущее системное время попадает в диапазон между ACCESS_TOKEN_CREATION_TIME и ACCESS_TOKEN_CREATION_TIME + ACCESS_TOKEN_LIFE_TIME. Неуспешная проверка ([EC-BadRequest](https://github.com/tamagochy/tamagotchi/wiki/%D0%9E%D0%B1%D1%89%D0%B8%D0%B5-%D0%BE%D1%88%D0%B8%D0%B1%D0%BA%D0%B8#ec-badrequest)) 
 
+```
 {
     errors: [
         {
@@ -150,7 +153,8 @@
         }
     ]
 }
+```
 
-6. Текущий пользовательский пароль заменяется на переданный в запросе. ```request.body.newPassword```
+6. Текущий пользовательский пароль заменяется на переданный в запросе ```request.body.newPassword```
 
 7. Формируется ответ вызывающей стороне c HTTP status 200.
