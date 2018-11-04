@@ -12,7 +12,7 @@
 </table>
 
 ## Протокол
-ссылка на yaml
+[Yaml](https://github.com/tamagochy/tamagotchi-authorization/blob/master/swagger.yaml)
 
 
 ## login
@@ -186,7 +186,7 @@ ACCESS_TOKEN представляет строку зашифрованную а
 <table>
 <tr><th>Название атрибута</th><th>Тип</th><th>Опции</th></tr>
 <tr><td>ID</td><td>BIGSERIAL</td><td>PRIMARY KEY</td></tr>
-<tr><td>USER_ID</td><td>BIGSERIAL</td><td>FOREIGN KEY (USER_ID) REFERENCES USER(ID)</td></tr>
+<tr><td>USER_ID</td><td>BIGINT</td><td>FOREIGN KEY (USER_ID) REFERENCES USER(ID)</td></tr>
 <tr><td>VALUE</td><td>varchar(64)</td><td>NOT NULL</td></tr>
 <tr><td>CREATION_TIME</td><td>Date</td><td>NOT NULL</td></tr>
 <tr><td>ACTIVE</td><td>Boolean</td><td>NOT NULL</td></tr>
