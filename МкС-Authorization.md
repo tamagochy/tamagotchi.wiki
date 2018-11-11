@@ -63,7 +63,7 @@
 
 [Регулярное выражение для проверки адреса электронной почты](https://github.com/tamagochy/tamagotchi/wiki/%D0%90%D0%BB%D0%B3%D0%BE%D1%80%D0%B8%D1%82%D0%BC%D1%8B-%D0%BF%D1%80%D0%BE%D0%B2%D0%B5%D1%80%D0%BA%D0%B8-%D0%B4%D0%B0%D0%BD%D0%BD%D1%8B%D1%85)
 
-4. Выполняется проверка, что пользователь с указанными логином и адресом электронной почты отсутствует в базе данных (Проверка не выполняется: [EC-Business](https://github.com/tamagochy/tamagotchi/wiki/%D0%9E%D0%B1%D1%89%D0%B8%D0%B5-%D0%BE%D1%88%D0%B8%D0%B1%D0%BA%D0%B8#ec-business) с code = business.UserAlreadyExists)
+4. Выполняется проверка, что пользователь с указанными логином и адресом электронной почты отсутствует в базе данных (таблица `USER`) (Проверка не выполняется: [EC-Business](https://github.com/tamagochy/tamagotchi/wiki/%D0%9E%D0%B1%D1%89%D0%B8%D0%B5-%D0%BE%D1%88%D0%B8%D0%B1%D0%BA%D0%B8#ec-business) с code = business.UserAlreadyExists)
 
 5. Создается новая сущность user (EC-Exception):
 
@@ -90,13 +90,13 @@
 <tr><td>userIdentityData</td><td>Поле передано в запросе</td><td>validation.Missing</td></tr>
 </table>
 
-4. Переданное значение может быть как и логином, так и адресом электронной почты. Выполняется поиск пользователя в базе данных, используя userIdentityData в качестве логина или адреса электронной почты. Если пользователь не найден ([EC-NotFound](https://github.com/tamagochy/tamagotchi/wiki/%D0%9E%D0%B1%D1%89%D0%B8%D0%B5-%D0%BE%D1%88%D0%B8%D0%B1%D0%BA%D0%B8#ec-notfound)).
+4. Переданное значение может быть как и логином, так и адресом электронной почты. Выполняется поиск пользователя в базе данных(таблица `USER`) , используя userIdentityData в качестве логина или адреса электронной почты. Если пользователь не найден ([EC-NotFound](https://github.com/tamagochy/tamagotchi/wiki/%D0%9E%D0%B1%D1%89%D0%B8%D0%B5-%D0%BE%D1%88%D0%B8%D0%B1%D0%BA%D0%B8#ec-notfound)).
 
 5. Генерируется код подтверждения. 
 
 Код подтверждения представляет строку зашифрованную алгоритмом bcrypt состоящую из User.ID + текущее системное время в миллисекундах. Количество итераций (rounds), используемых при шифровании 4.
 
-6. Создаётся сущность CONFIRMATION_CODE. 
+6. Создаётся сущность в таблице CONFIRMATION_CODE. 
 <table>
 <tr><th>Атрибут</th><th>Значение</th></tr>
 <tr><td>USER_ID</td><td>Значение ID найденного пользователя</td></tr>
@@ -156,7 +156,7 @@
 }
 ```
 
-6. Выполняется проверка, что для найденного кода подтверждения текущее системное время попадает в диапазон между `CREATION_TIME` и `CREATION_TIME` + значение системного параметра `CONFIRMATION_CODE_LIFE_TIME`. `CONFIRMATION_CODE_LIFE_TIME` измеряется в секундах. Значение по умолчанию 300. Неуспешная проверка ([EC-Business](https://github.com/tamagochy/tamagotchi/wiki/%D0%9E%D0%B1%D1%89%D0%B8%D0%B5-%D0%BE%D1%88%D0%B8%D0%B1%D0%BA%D0%B8#ec-business)) 
+6. Выполняется проверка, что для найденного кода подтверждения текущее системное время попадает в диапазон между `CONFIRMATION_CODE.CREATION_TIME` и `CONFIRMATION_CODE.CREATION_TIME` + значение системного параметра `CONFIRMATION_CODE_LIFE_TIME`. `CONFIRMATION_CODE_LIFE_TIME` измеряется в секундах. Значение по умолчанию 300. Неуспешная проверка ([EC-Business](https://github.com/tamagochy/tamagotchi/wiki/%D0%9E%D0%B1%D1%89%D0%B8%D0%B5-%D0%BE%D1%88%D0%B8%D0%B1%D0%BA%D0%B8#ec-business)) 
 
 ```
 {
@@ -170,7 +170,7 @@
 
 7. Текущий пользовательский пароль заменяется на переданное в запросе шифрованное алгоритмом bcrypt значение ```request.body.newPassword```
 
-8. Полю `ACTIVE` текущего кода подтверждения присваивается значение `FALSE`.
+8. Полю `CONFIRMATION_CODE.ACTIVE` текущего кода подтверждения присваивается значение `FALSE`.
 
 9. Формируется ответ вызывающей стороне c HTTP status 200.
 
