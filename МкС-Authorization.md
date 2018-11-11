@@ -12,7 +12,7 @@
 </table>
 
 ## Протокол
-[Yaml](https://github.com/tamagochy/tamagotchi-authorization/blob/master/swagger.yaml)
+[Authorization](https://github.com/tamagochy/tamagotchi-authorization/blob/master/swagger.yaml)
 
 
 ## login
@@ -94,7 +94,12 @@
 
 5. Генерируется код подтверждения. 
 
-Код подтверждения представляет строку зашифрованную алгоритмом bcrypt состоящую из User.ID + текущее системное время в миллисекундах. Количество итераций (rounds), используемых при шифровании 4.
+Код подтверждения представляет строку зашифрованную алгоритмом bcrypt состоящую из User.ID + текущее системное время в миллисекундах. Количество итераций (rounds), используемых при шифровании 4. Пример:
+```
+Пароль: test 
+Количество итераций (rounds): 4 
+Сгенерированный код подтверждения: a4$sOuXaW8qH1F1aGlZXXtH7ukoaT3tJZrvnAIbZIFgp4VwRdo26OBG6
+```
 
 6. Создаётся сущность в таблице CONFIRMATION_CODE. 
 <table>
