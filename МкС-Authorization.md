@@ -148,7 +148,7 @@
 <tr><td>newPassword</td><td>Поле передано в запросе</td><td>validation.Missing</td></tr>
 <tr><td>newPassword</td><td>Длина пароля >= 8 и <= 24 символов</td><td>validation.Incorrect</td></tr>
 <tr><td>repeatedNewPassword</td><td>Поле передано в запросе</td><td>validation.Missing</td></tr>
-<tr><td>repeatedNewPassword</td><td>Длина пароля >= 8 и <= 24 символов</td><td>validation.Incorrect</td></tr>
+<tr><td>repeatedNewPassword</td><td>Длина повторённого пароля >= 8 и <= 24 символов</td><td>validation.Incorrect</td></tr>
 <tr><td>newPassword и repeatedNewPassword</td><td>Поля newPassword и repeatedNewPassword совпадают</td><td>validation.Incorrect</td></tr>
 </table>
 
