@@ -97,7 +97,7 @@
 <tr><td>userIdentityData</td><td>Поле передано в запросе</td><td>validation.Missing</td></tr>
 </table>
 
-4. Переданное значение может быть как и логином `USER.LOGIN`, так и адресом электронной почты `USER.EMAIL`. Выполняется поиск пользователя в базе данных (таблица `USER`), используя userIdentityData в качестве логина `USER.LOGIN` или адреса электронной почты `USER.EMAIL`. Если пользователь не найден ([EC-NotFound](https://github.com/tamagochy/tamagotchi/wiki/%D0%9E%D0%B1%D1%89%D0%B8%D0%B5-%D0%BE%D1%88%D0%B8%D0%B1%D0%BA%D0%B8#ec-notfound)).
+4. Переданное значение `userIdentityData` может быть как и логином `USER.LOGIN`, так и адресом электронной почты `USER.EMAIL`. Выполняется поиск пользователя в базе данных (таблица `USER`), используя `userIdentityData` в качестве логина `USER.LOGIN` или адреса электронной почты `USER.EMAIL`. Если пользователь не найден ([EC-NotFound](https://github.com/tamagochy/tamagotchi/wiki/%D0%9E%D0%B1%D1%89%D0%B8%D0%B5-%D0%BE%D1%88%D0%B8%D0%B1%D0%BA%D0%B8#ec-notfound)).
 
 5. Генерируется код подтверждения. 
 
