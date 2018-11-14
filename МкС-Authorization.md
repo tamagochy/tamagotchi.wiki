@@ -14,7 +14,6 @@
 ## Протокол
 [Authorization](https://github.com/tamagochy/tamagotchi-authorization/blob/master/swagger.yaml)
 
-
 ## login
 Назначение: авторизация пользователя в системе
 
@@ -63,7 +62,7 @@
 
 [Регулярное выражение для проверки адреса электронной почты](https://github.com/tamagochy/tamagotchi/wiki/%D0%90%D0%BB%D0%B3%D0%BE%D1%80%D0%B8%D1%82%D0%BC%D1%8B-%D0%BF%D1%80%D0%BE%D0%B2%D0%B5%D1%80%D0%BA%D0%B8-%D0%B4%D0%B0%D0%BD%D0%BD%D1%8B%D1%85)
 
-4. Выполняется проверка, что пользователь с указанными логином и адресом электронной почты отсутствует в базе данных (таблица `USER`) (Проверка не выполняется: [EC-Business](https://github.com/tamagochy/tamagotchi/wiki/%D0%9E%D0%B1%D1%89%D0%B8%D0%B5-%D0%BE%D1%88%D0%B8%D0%B1%D0%BA%D0%B8#ec-business) с code = business.UserAlreadyExists)
+4. Выполняется проверка, что пользователь с указанными логином `request.body.login` и адресом электронной почты `request.body.email` отсутствует в базе данных (таблица `USER`) (Проверка не выполняется: [EC-Business](https://github.com/tamagochy/tamagotchi/wiki/%D0%9E%D0%B1%D1%89%D0%B8%D0%B5-%D0%BE%D1%88%D0%B8%D0%B1%D0%BA%D0%B8#ec-business) с code = business.UserAlreadyExists)
 
 5. Создается новая сущность user (EC-Exception):
 
@@ -98,7 +97,7 @@
 <tr><td>userIdentityData</td><td>Поле передано в запросе</td><td>validation.Missing</td></tr>
 </table>
 
-4. Переданное значение может быть как и логином, так и адресом электронной почты. Выполняется поиск пользователя в базе данных (таблица `USER`), используя userIdentityData в качестве логина `USER.LOGIN` или адреса электронной почты `USER.EMAIL`. Если пользователь не найден ([EC-NotFound](https://github.com/tamagochy/tamagotchi/wiki/%D0%9E%D0%B1%D1%89%D0%B8%D0%B5-%D0%BE%D1%88%D0%B8%D0%B1%D0%BA%D0%B8#ec-notfound)).
+4. Переданное значение может быть как и логином `USER.LOGIN`, так и адресом электронной почты `USER.EMAIL`. Выполняется поиск пользователя в базе данных (таблица `USER`), используя userIdentityData в качестве логина `USER.LOGIN` или адреса электронной почты `USER.EMAIL`. Если пользователь не найден ([EC-NotFound](https://github.com/tamagochy/tamagotchi/wiki/%D0%9E%D0%B1%D1%89%D0%B8%D0%B5-%D0%BE%D1%88%D0%B8%D0%B1%D0%BA%D0%B8#ec-notfound)).
 
 5. Генерируется код подтверждения. 
 
@@ -120,7 +119,7 @@
 
 7. Генерируется письмо следующего содержания:
 
-> <USER.LOGIN>, Вы запросили процедуру восстановления пароля в приложении "Уход за питомцем". Для продолжения восстановления пароля перейдите по ссылке: <APPLICATION_URL>/restoreAccessConfirm/?confirmationCodeValue=<код подтверждения>. Если вы не запрашивали процедуру восстановления пароля, пожалуйста, игнорируйте это письмо.
+> <USER.LOGIN>, Вы запросили процедуру восстановления пароля в приложении "Уход за питомцем". Для продолжения восстановления пароля перейдите по ссылке: <APPLICATION_URL>/restoreAccessConfirm/?confirmationCodeValue=<код подтверждения>. Если Вы не запрашивали процедуру восстановления пароля, пожалуйста, игнорируйте это письмо.
 
 После генерации письмо отправляется по адресу электронной почты `USER.EMAIL`, указанному пользователем при регистрации.
 При переходе на страницу подтверждения восстановления пароля значение из параметра запроса `confirmationCode` подставляется в соответствующее поле формы подтверждения пароля. 
@@ -150,7 +149,7 @@
 <tr><td>newPassword</td><td>Длина пароля >= 8 и <= 24 символов</td><td>validation.Incorrect</td></tr>
 <tr><td>repeatedNewPassword</td><td>Поле передано в запросе</td><td>validation.Missing</td></tr>
 <tr><td>repeatedNewPassword</td><td>Длина пароля >= 8 и <= 24 символов</td><td>validation.Incorrect</td></tr>
-<tr><td>newPassword и repeatedNewPassword</td><td>Поля newPassword и repeatedNewPasswordсовпадают</td><td>validation.Incorrect</td></tr>
+<tr><td>newPassword и repeatedNewPassword</td><td>Поля newPassword и repeatedNewPassword совпадают</td><td>validation.Incorrect</td></tr>
 </table>
 
 4. Выполняется поиск кода подтверждения в таблице `CONFIRMATION_CODE` по полю `VALUE`, используя значение ```request.body.confirmationCodeValue```. Код подтверждения не найден ([EC-BadRequest](https://github.com/tamagochy/tamagotchi/wiki/%D0%9E%D0%B1%D1%89%D0%B8%D0%B5-%D0%BE%D1%88%D0%B8%D0%B1%D0%BA%D0%B8#ec-badrequest))
