@@ -114,7 +114,7 @@
 	Сгенерированный код подтверждения: a4$sOuXaW8qH1F1aGlZXXtH7ukoaT3tJZrvnAIbZIFgp4VwRdo26OBG6
 ```
 
-6. Создаётся сущность CONFIRMATION_CODE ([EC-Exception](https://github.com/tamagochy/tamagotchi/wiki/%D0%9E%D0%B1%D1%89%D0%B8%D0%B5-%D0%BE%D1%88%D0%B8%D0%B1%D0%BA%D0%B8#ec-exception)) 
+6. Создаётся сущность CONFIRMATION_CODES ([EC-Exception](https://github.com/tamagochy/tamagotchi/wiki/%D0%9E%D0%B1%D1%89%D0%B8%D0%B5-%D0%BE%D1%88%D0%B8%D0%B1%D0%BA%D0%B8#ec-exception)) 
 <table>
 <tr><th>Атрибут</th><th>Значение</th></tr>
 <tr><td>USERS_ID</td><td>Значение ID найденного пользователя</td></tr>
@@ -123,15 +123,15 @@
 <tr><td>ACTIVE</td><td>TRUE</td></tr>
 </table>
 
-7. После чего сущность добавляется в таблицу CONFIRMATION_CODE 
+7. После чего сущность добавляется в таблицу CONFIRMATION_CODES 
 8. Генерируется письмо следующего содержания:
 
-> <USERS.LOGIN>, Вы запросили процедуру восстановления пароля в приложении "Тамагочи". Для продолжения восстановления пароля перейдите по ссылке: <APPLICATION_URL>/restoreAccessConfirm/?confirmationCode=<CONFIRMATION_CODE.VALUE>. Если Вы не запрашивали процедуру восстановления пароля, пожалуйста, игнорируйте это письмо.
+> <USERS.LOGIN>, Вы запросили процедуру восстановления пароля в приложении "Тамагочи". Для продолжения восстановления пароля перейдите по ссылке: <APPLICATION_URL>/restoreAccessConfirm/?confirmationCode=<CONFIRMATION_CODES.VALUE>. Если Вы не запрашивали процедуру восстановления пароля, пожалуйста, игнорируйте это письмо.
 
 Где 
 - <USERS.LOGIN> - значение USERS.LOGIN
 - <APPLICATION_URL> - значение ([Конфигурационного параметра](https://github.com/tamagochy/tamagotchi/wiki/%D0%9C%D0%BA%D0%A1-Authorization#%D0%9A%D0%BE%D0%BD%D1%84%D0%B8%D0%B3%D1%83%D1%80%D0%B0%D1%86%D0%B8%D0%BE%D0%BD%D0%BD%D1%8B%D0%B5-%D0%BF%D0%B0%D1%80%D0%B0%D0%BC%D0%B5%D1%82%D1%80%D1%8B))  
-- <CONFIRMATION_CODE.VALUE> - значение CONFIRMATION_CODE.VALUE
+- <CONFIRMATION_CODES.VALUE> - значение CONFIRMATION_CODES.VALUE
 
 ```
 Замечание: 
@@ -169,16 +169,16 @@
 
 4. Выполняется [проверка эквивалентности паролей](https://github.com/tamagochy/tamagotchi/wiki/%D0%9C%D0%BA%D0%A1-Authorization#%D0%9F%D1%80%D0%BE%D0%B2%D0%B5%D1%80%D0%BA%D0%B0-%D1%8D%D0%BA%D0%B2%D0%B8%D0%B2%D0%B0%D0%BB%D0%B5%D0%BD%D1%82%D0%BD%D0%BE%D1%81%D1%82%D0%B8-%D0%BF%D0%B0%D1%80%D0%BE%D0%BB%D0%B5%D0%B9)
 
-5. Выполняется поиск кода подтверждения в таблице CONFIRMATION_CODE по полю CONFIRMATION_CODE.VALUE, используя значение request.body/confirmationCode. (Проверка не выполняется ([EC-Business](https://github.com/tamagochy/tamagotchi/wiki/%D0%9E%D0%B1%D1%89%D0%B8%D0%B5-%D0%BE%D1%88%D0%B8%D0%B1%D0%BA%D0%B8#ec-business)))
+5. Выполняется поиск кода подтверждения в таблице CONFIRMATION_CODES по полю CONFIRMATION_CODES.VALUE, используя значение request.body/confirmationCode. (Проверка не выполняется ([EC-Business](https://github.com/tamagochy/tamagotchi/wiki/%D0%9E%D0%B1%D1%89%D0%B8%D0%B5-%D0%BE%D1%88%D0%B8%D0%B1%D0%BA%D0%B8#ec-business)))
 
-6. Выполняется проверка, что код подтверждения не использован для восстановления CONFIRMATION_CODE.ACTIVE = TRUE. (Проверка не выполняется ([EC-Business](https://github.com/tamagochy/tamagotchi/wiki/%D0%9E%D0%B1%D1%89%D0%B8%D0%B5-%D0%BE%D1%88%D0%B8%D0%B1%D0%BA%D0%B8#ec-business) с code = business.Inactive))
+6. Выполняется проверка, что код подтверждения не использован для восстановления CONFIRMATION_CODES.ACTIVE = TRUE. (Проверка не выполняется ([EC-Business](https://github.com/tamagochy/tamagotchi/wiki/%D0%9E%D0%B1%D1%89%D0%B8%D0%B5-%D0%BE%D1%88%D0%B8%D0%B1%D0%BA%D0%B8#ec-business) с code = business.Inactive))
 
 7. Выполняется проверка для найденного кода подтверждения (Проверка не выполняется ([EC-Business](https://github.com/tamagochy/tamagotchi/wiki/%D0%9E%D0%B1%D1%89%D0%B8%D0%B5-%D0%BE%D1%88%D0%B8%D0%B1%D0%BA%D0%B8#ec-business) с code = business.Expired)):
-* текущее время >= CONFIRMATION_CODE.CREATION_TIME и текущее время <= CONFIRMATION_CODE.CREATION_TIME + значение системного параметра CONFIRMATION_CODE_LIFE_TIME. 
+* текущее время >= CONFIRMATION_CODES.CREATION_TIME и текущее время <= CONFIRMATION_CODES.CREATION_TIME + значение системного параметра CONFIRMATION_CODE_LIFE_TIME. 
 
 8. Текущий пользовательский пароль заменяется на переданное в запросе шифрованное алгоритмом bcrypt значение request.body/newPassword
 
-9. Полю CONFIRMATION_CODE.ACTIVE текущего кода подтверждения присваивается значение FALSE ([EC-Exception](https://github.com/tamagochy/tamagotchi/wiki/%D0%9E%D0%B1%D1%89%D0%B8%D0%B5-%D0%BE%D1%88%D0%B8%D0%B1%D0%BA%D0%B8#ec-exception)).
+9. Полю CONFIRMATION_CODES.ACTIVE текущего кода подтверждения присваивается значение FALSE ([EC-Exception](https://github.com/tamagochy/tamagotchi/wiki/%D0%9E%D0%B1%D1%89%D0%B8%D0%B5-%D0%BE%D1%88%D0%B8%D0%B1%D0%BA%D0%B8#ec-exception)).
 
 10. Формируется ответ вызывающей стороне c HTTP status 200.
 ```
