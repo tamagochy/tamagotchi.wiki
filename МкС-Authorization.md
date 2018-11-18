@@ -205,7 +205,7 @@
 <tr><td>EMAIL</td><td>VARCHAR(100)</td><td>NOT NULL</td></tr>
 </table>
 
-## Структура таблицы CONFIRMATION_CODE
+## Структура таблицы CONFIRMATION_CODES
 <table>
 <tr><th>Название атрибута</th><th>Тип</th><th>Опции</th><th>Описание</th></tr>
 <tr><td>ID</td><td>BIGSERIAL</td><td>PRIMARY KEY</td><td>Уникальный идентификатор</td></tr>
