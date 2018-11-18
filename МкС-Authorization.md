@@ -209,7 +209,7 @@
 <table>
 <tr><th>Название атрибута</th><th>Тип</th><th>Опции</th><th>Описание</th></tr>
 <tr><td>ID</td><td>BIGSERIAL</td><td>PRIMARY KEY</td><td>Уникальный идентификатор</td></tr>
-<tr><td>USERS_ID</td><td>BIGINT</td><td>FOREIGN KEY (USERS_ID) REFERENCES USERS(ID)</td><td>Ссылка на пользователя</td></tr>
+<tr><td>USER_ID</td><td>BIGINT</td><td>FOREIGN KEY (USERS_ID) REFERENCES USERS(ID)</td><td>Ссылка на пользователя</td></tr>
 <tr><td>VALUE</td><td>VARCHAR(64)</td><td>NOT NULL</td><td>Сгенерированный код подтверждения</td></tr>
 <tr><td>CREATION_TIME</td><td>TIMESTAMP</td><td>NOT NULL</td><td>Дата и время создания</td></tr>
 <tr><td>ACTIVE</td><td>BOOLEAN</td><td>NOT NULL</td><td>Признак активности кода</td></tr>
