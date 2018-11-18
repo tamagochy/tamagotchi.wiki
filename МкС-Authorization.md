@@ -29,9 +29,10 @@
 <tr><td>password</td><td>Длина пароля >= 8 и <= 24 символов</td><td>validation.Incorrect</td></tr>
 </table>
 
-4. Выполняется проверка, что пользователь с указанными логином есть в базе данных (таблица USER)  (Проверка не выполняется: [EC-Business](https://github.com/tamagochy/tamagotchi/wiki/%D0%9E%D0%B1%D1%89%D0%B8%D0%B5-%D0%BE%D1%88%D0%B8%D0%B1%D0%BA%D0%B8#ec-business) с code = business.UserNotFound))
+4. Выполняется поиск пользователя request.body/login = USERS.LOGIN (Проверка не выполняется: [EC-Business](https://github.com/tamagochy/tamagotchi/wiki/%D0%9E%D0%B1%D1%89%D0%B8%D0%B5-%D0%BE%D1%88%D0%B8%D0%B1%D0%BA%D0%B8#ec-business) с code = business.UserNotFound))
 
-5. Выполняется проверка, что введённый пароль совпадает с паролем для введённого логина (Проверка не выполняется: [EC-Business](https://github.com/tamagochy/tamagotchi/wiki/%D0%9E%D0%B1%D1%89%D0%B8%D0%B5-%D0%BE%D1%88%D0%B8%D0%B1%D0%BA%D0%B8#ec-business) с code = business.BadCredentials))
+5. Выполняется проверка на совпадение логина и пароля (Проверка не выполняется: [EC-Business](https://github.com/tamagochy/tamagotchi/wiki/%D0%9E%D0%B1%D1%89%D0%B8%D0%B5-%D0%BE%D1%88%D0%B8%D0%B1%D0%BA%D0%B8#ec-business) с code = business.BadCredentials)):
+* bcrypt(request.body/password, COUNT_ROUND) = значение USERS.PASSWORD, где request.body/login = USERS.LOGIN
 
 6. Генерируется JWT-токен доступа для пользователя. Формируется ответ вызывающей стороне c HTTP status 200:
 ```
@@ -62,9 +63,11 @@
 
 4. Выполняется [проверка эквивалентности паролей](https://github.com/tamagochy/tamagotchi/wiki/%D0%9C%D0%BA%D0%A1-Authorization#%D0%9F%D1%80%D0%BE%D0%B2%D0%B5%D1%80%D0%BA%D0%B0-%D1%8D%D0%BA%D0%B2%D0%B8%D0%B2%D0%B0%D0%BB%D0%B5%D0%BD%D1%82%D0%BD%D0%BE%D1%81%D1%82%D0%B8-%D0%BF%D0%B0%D1%80%D0%BE%D0%BB%D0%B5%D0%B9)
 
-5. Выполняется проверка, что пользователь с указанными логином request.body/login и адресом электронной почты request.body/email отсутствует в базе данных (таблица USER) (Проверка не выполняется: [EC-Business](https://github.com/tamagochy/tamagotchi/wiki/%D0%9E%D0%B1%D1%89%D0%B8%D0%B5-%D0%BE%D1%88%D0%B8%D0%B1%D0%BA%D0%B8#ec-business) с code = business.UserAlreadyExists)
+5. Выполняется проверка, что данные о пользователе (request.body/login или request.body/email) отсутствуют в базе (Проверка не выполняется: [EC-Business](https://github.com/tamagochy/tamagotchi/wiki/%D0%9E%D0%B1%D1%89%D0%B8%D0%B5-%D0%BE%D1%88%D0%B8%D0%B1%D0%BA%D0%B8#ec-business) с code = business.UserAlreadyExists):
+* request.body/login != USERS.LOGIN
+* request.body/email != USERS.EMAIL
 
-6. Создается сущность USER ([EC-Exception](https://github.com/tamagochy/tamagotchi/wiki/%D0%9E%D0%B1%D1%89%D0%B8%D0%B5-%D0%BE%D1%88%D0%B8%D0%B1%D0%BA%D0%B8#ec-exception))
+6. Создается сущность USERS ([EC-Exception](https://github.com/tamagochy/tamagotchi/wiki/%D0%9E%D0%B1%D1%89%D0%B8%D0%B5-%D0%BE%D1%88%D0%B8%D0%B1%D0%BA%D0%B8#ec-exception))
 
 <table>
 <tr><th>Атрибут</th><th>Значение</th></tr>
@@ -73,7 +76,7 @@
 <tr><td>EMAIL</td><td>Значение request.body/email</td></tr>
 </table>
 
-7. После чего сущность добавляется в таблицу USER
+7. После чего сущность добавляется в таблицу USERS
 8. Формируется ответ вызывающей стороне c HTTP status 201
 
 ```
@@ -87,7 +90,7 @@
 ## restoreAccess
 Назначение: восстановление доступа пользователя к системе
 
-Пользователь может восстановить доступ к учётной записи используя логин USER.LOGIN или адрес электронной почты USER.EMAIL, которые были указаны при регистрации.
+Пользователь может восстановить доступ к учётной записи используя логин USERS.LOGIN или адрес электронной почты USERS.EMAIL, которые были указаны при регистрации.
 
 ### Основной сценарий 
 1. Источник выполняет запрос.
@@ -98,12 +101,12 @@
 <tr><td>userIdentityData</td><td>Поле передано в запросе</td><td>validation.Missing</td></tr>
 </table>
 
-4. Переданное значение  request.body/userIdentityData может быть как и логином USER.LOGIN, так и адресом электронной почты USER.EMAIL. Выполняется поиск пользователя в базе данных (таблица USER):
-*  request.body/userIdentityData = USER.LOGIN или USER.EMAIL (Если пользователь не найден ([EC-Business](https://github.com/tamagochy/tamagotchi/wiki/%D0%9E%D0%B1%D1%89%D0%B8%D0%B5-%D0%BE%D1%88%D0%B8%D0%B1%D0%BA%D0%B8#ec-business) с code = business.UserNotFound).
+4. Переданное значение  request.body/userIdentityData может быть как и логином USERS.LOGIN, так и адресом электронной почты USERS.EMAIL. Выполняется поиск пользователя в базе данных:
+*  request.body/userIdentityData = USERS.LOGIN или USERS.EMAIL (Если пользователь не найден ([EC-Business](https://github.com/tamagochy/tamagotchi/wiki/%D0%9E%D0%B1%D1%89%D0%B8%D0%B5-%D0%BE%D1%88%D0%B8%D0%B1%D0%BA%D0%B8#ec-business) с code = business.UserNotFound).
 
 5. Генерируется код подтверждения. 
 
-Код подтверждения представляет строку зашифрованную алгоритмом bcrypt состоящую из USER.ID + текущее системное время в миллисекундах. Количество итераций (rounds), используемых при шифровании 4. 
+Код подтверждения представляет строку зашифрованную алгоритмом bcrypt(USERS.ID + текущее системное время в миллисекундах, COUNT_ROUND) 
 
 ```
 Пример:
@@ -114,7 +117,7 @@
 6. Создаётся сущность CONFIRMATION_CODE ([EC-Exception](https://github.com/tamagochy/tamagotchi/wiki/%D0%9E%D0%B1%D1%89%D0%B8%D0%B5-%D0%BE%D1%88%D0%B8%D0%B1%D0%BA%D0%B8#ec-exception)) 
 <table>
 <tr><th>Атрибут</th><th>Значение</th></tr>
-<tr><td>USER_ID</td><td>Значение ID найденного пользователя</td></tr>
+<tr><td>USERS_ID</td><td>Значение ID найденного пользователя</td></tr>
 <tr><td>VALUE</td><td>Значение сгенерированного кода подтверждения</td></tr>
 <tr><td>CREATION_TIME</td><td>Текущее системное время</td></tr>
 <tr><td>ACTIVE</td><td>TRUE</td></tr>
@@ -123,10 +126,10 @@
 7. После чего сущность добавляется в таблицу CONFIRMATION_CODE 
 8. Генерируется письмо следующего содержания:
 
-> <USER.LOGIN>, Вы запросили процедуру восстановления пароля в приложении "Тамагочи". Для продолжения восстановления пароля перейдите по ссылке: <APPLICATION_URL>/restoreAccessConfirm/?confirmationCode=<CONFIRMATION_CODE.VALUE>. Если Вы не запрашивали процедуру восстановления пароля, пожалуйста, игнорируйте это письмо.
+> <USERS.LOGIN>, Вы запросили процедуру восстановления пароля в приложении "Тамагочи". Для продолжения восстановления пароля перейдите по ссылке: <APPLICATION_URL>/restoreAccessConfirm/?confirmationCode=<CONFIRMATION_CODE.VALUE>. Если Вы не запрашивали процедуру восстановления пароля, пожалуйста, игнорируйте это письмо.
 
 Где 
-- <USER.LOGIN> - значение USER.LOGIN
+- <USERS.LOGIN> - значение USERS.LOGIN
 - <APPLICATION_URL> - значение ([Конфигурационного параметра](https://github.com/tamagochy/tamagotchi/wiki/%D0%9C%D0%BA%D0%A1-Authorization#%D0%9A%D0%BE%D0%BD%D1%84%D0%B8%D0%B3%D1%83%D1%80%D0%B0%D1%86%D0%B8%D0%BE%D0%BD%D0%BD%D1%8B%D0%B5-%D0%BF%D0%B0%D1%80%D0%B0%D0%BC%D0%B5%D1%82%D1%80%D1%8B))  
 - <CONFIRMATION_CODE.VALUE> - значение CONFIRMATION_CODE.VALUE
 
@@ -193,7 +196,7 @@
 2. Продолжить основной сценарий
 	
 # Структура и содержание таблиц
-## Структура таблицы USER 
+## Структура таблицы USERS 
 <table>
 <tr><th>Название атрибута</th><th>Тип</th><th>Опции</th></tr>
 <tr><td>ID</td><td>BIGSERIAL</td><td>PRIMARY KEY</td></tr>
@@ -206,7 +209,7 @@
 <table>
 <tr><th>Название атрибута</th><th>Тип</th><th>Опции</th><th>Описание</th></tr>
 <tr><td>ID</td><td>BIGSERIAL</td><td>PRIMARY KEY</td><td>Уникальный идентификатор</td></tr>
-<tr><td>USER_ID</td><td>BIGINT</td><td>FOREIGN KEY (USER_ID) REFERENCES USER(ID)</td><td>Ссылка на пользователя</td></tr>
+<tr><td>USERS_ID</td><td>BIGINT</td><td>FOREIGN KEY (USERS_ID) REFERENCES USERS(ID)</td><td>Ссылка на пользователя</td></tr>
 <tr><td>VALUE</td><td>VARCHAR(64)</td><td>NOT NULL</td><td>Сгенерированный код подтверждения</td></tr>
 <tr><td>CREATION_TIME</td><td>TIMESTAMP</td><td>NOT NULL</td><td>Дата и время создания</td></tr>
 <tr><td>ACTIVE</td><td>BOOLEAN</td><td>NOT NULL</td><td>Признак активности кода</td></tr>
@@ -215,6 +218,7 @@
 ## Конфигурационные параметры
 <table>
 <tr><th>Название атрибута</th><th>Описание</th><th>Значение</th></tr>
-<tr><td>CONFIRMATION_CODE_LIFE_TIME</td><td>Время жизни кода подтверждения. Хранится в файле конфигурации для микросервиса. Измеряется в секундах</td><td>300</td></tr>
-<tr><td>APPLICATION_URL</td><td>Адрес фронтенд приложения. Хранится в файле конфигурации для микросервиса</td><td>Задается во время разворачивание приложения на сервере</td></tr>
+<tr><td>COUNT_ROUND</td><td>Количество итераций (rounds), используемых при шифровании</td><td>4</td></tr>
+<tr><td>CONFIRMATION_CODE_LIFE_TIME</td><td>Время жизни кода подтверждения. Измеряется в секундах</td><td>300</td></tr>
+<tr><td>APPLICATION_URL</td><td>Адрес фронтенд приложения</td><td>Задается во время разворачивание приложения на сервере</td></tr>
 </table>
