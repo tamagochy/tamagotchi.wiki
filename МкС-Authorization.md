@@ -191,8 +191,8 @@
 
 ## Проверка эквивалентности паролей
 1. Выполняется проверка, что пароли совпадают (Проверка не выполняется ([EC-Business](https://github.com/tamagochy/tamagotchi/wiki/%D0%9E%D0%B1%D1%89%D0%B8%D0%B5-%D0%BE%D1%88%D0%B8%D0%B1%D0%BA%D0%B8#ec-business))):
-	* для registration это поля password и passwordConfirm
-	* для restoreAccessConfirm это поля newPassword и repeatedNewPassword
+	* для registration это поля request.body/password и request.body/passwordConfirm
+	* для restoreAccessConfirm это поля request.body/newPassword и request.body/repeatedNewPassword
 2. Продолжить основной сценарий
 	
 # Структура и содержание таблиц
