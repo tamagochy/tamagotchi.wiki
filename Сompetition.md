@@ -40,3 +40,11 @@
 <tr><td>USER_ID</td><td>BIGSERIAL</td><td>FOREIGN KEY</td></tr>
 <tr><td>VALUE</td><td>INTEGER</td><td>DEFAULT 0</td></tr>
 </table>
+
+## Заполнение таблицы SCORE
+<table>
+<tr><th>Название атрибута</th><th>Значение</th></tr>
+<tr><td>ID</td><td>1</td></tr>
+<tr><td>USER_ID</td><td>1</td></tr>
+<tr><td>VALUE</td><td>100</td></tr>
+</table>
