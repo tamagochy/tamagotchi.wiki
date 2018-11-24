@@ -108,7 +108,7 @@
 <tr><td>actionCode</td><td>String</td><td>Обязателен</td></tr>
 <tr><td>roomCode</td><td>String</td><td>Обязателен</td></tr>
 <tr><td>deseaseCode</td><td>String</td><td>Не обязателен</td></tr>
-<tr><td>time</td><td>DateTime</td><td>Обязателен</td></tr>
+<tr><td>time</td><td>Time</td><td>Обязателен</td></tr>
 </table>
 
 2. Выполняется проверка параметров запроса на соответствие протоколу ([EC-BadRequest](https://github.com/tamagochy/tamagotchi/wiki/%D0%9E%D0%B1%D1%89%D0%B8%D0%B5-%D0%BE%D1%88%D0%B8%D0%B1%D0%BA%D0%B8#ec-badrequest)).
@@ -152,8 +152,8 @@
 <tr><td>ACTION_CODE</td><td>VARCHAR(255)</td><td>NOT NULL</td></tr>
 <tr><td>ROOM_CODE</td><td>VARCHAR(255)</td><td>NOT NULL</td></tr>
 <tr><td>DESEASE_CODE</td><td>VARCHAR(255)</td><td>NULL</td></tr>
-<tr><td>START</td><td>DATETIME</td><td>NOT NULL</td></tr>
-<tr><td>FINISH</td><td>DATETIME</td><td>NOT NULL</td></tr>
+<tr><td>START</td><td>TIME</td><td>NOT NULL</td></tr>
+<tr><td>FINISH</td><td>TIME</td><td>NOT NULL</td></tr>
 <tr><td>VALUE</td><td>INTEGER</td><td>NOT NULL</td></tr>
 </table>
 
