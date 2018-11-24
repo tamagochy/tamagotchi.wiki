@@ -20,7 +20,7 @@
 ### Основной сценарий 
 1. Источник выполняет запрос.
 2. Выполняется проверка параметров запроса на соответствие протоколу ([EC-BadRequest](https://github.com/tamagochy/tamagotchi/wiki/%D0%9E%D0%B1%D1%89%D0%B8%D0%B5-%D0%BE%D1%88%D0%B8%D0%B1%D0%BA%D0%B8#ec-badrequest)).
-3. Выполняется поиск значения счёта пользователя `SCORE.VALUE` в таблице `SCORE`, где `SCORE.USER_ID == jwt.payload.user_id`. Если счёт найден не был, тогда [AC-1](https://github.com/tamagochy/tamagotchi/wiki/Competition/#ac-1)
+3. Выполняется поиск значения счёта пользователя `SCORE.VALUE` в таблице `SCORE`, где `SCORE.USER_ID == jwt.payload.user_id`. Если счёт найден не был, тогда [AC-1](https://github.com/tamagochy/tamagotchi/wiki/Competition#ac-1-%D0%A1%D0%BE%D0%B7%D0%B4%D0%B0%D0%BD%D0%B8%D0%B5-%D1%81%D1%87%D1%91%D1%82%D0%B0-%D0%BF%D0%BE%D0%BB%D1%8C%D0%B7%D0%BE%D0%B2%D0%B0%D1%82%D0%B5%D0%BB%D1%8F).
 
 > jwt.payload.user_id - это параметр jwt-токена, передаваемом в заголовке запроса.
 
