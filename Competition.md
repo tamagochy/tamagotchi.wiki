@@ -107,7 +107,7 @@
 <tr><td>userId</td><td>Long</td><td>Обязателен</td></tr>
 <tr><td>actionCode</td><td>String</td><td>Обязателен</td></tr>
 <tr><td>roomCode</td><td>String</td><td>Обязателен</td></tr>
-<tr><td>deseaseCode</td><String>Integer</td><td>Не обязателен</td></tr>
+<tr><td>deseaseCode</td><td>String</td><td>Не обязателен</td></tr>
 <tr><td>time</td><td>DateTime</td><td>Обязателен</td></tr>
 </table>
 
