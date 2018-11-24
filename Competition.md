@@ -83,7 +83,7 @@
 <table>
 <tr><th>Название атрибута</th><th>Тип</th><th>Обязательность</th>
 <tr><td>user_id</td><td>Long</td><td>Обязателен</td></tr>
-<tr><td>change_value</td><td>Integer</td><td>Обязателен</td></tr>
+<tr><td>room</td><td>Integer</td><td>Обязателен</td></tr>
 </table>
 
 2. Выполняется проверка параметров запроса на соответствие протоколу ([EC-BadRequest](https://github.com/tamagochy/tamagotchi/wiki/%D0%9E%D0%B1%D1%89%D0%B8%D0%B5-%D0%BE%D1%88%D0%B8%D0%B1%D0%BA%D0%B8#ec-badrequest)).
