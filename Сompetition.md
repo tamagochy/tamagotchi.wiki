@@ -27,9 +27,7 @@
 4. Формируется ответ вызывающей стороне c HTTP status 200:
 ```
 {
-    "data": {
-        "score": SCORE.VALUE
-    }
+    "data": SCORE.VALUE
 }
 ```
 
@@ -39,7 +37,7 @@
 ### Основной сценарий 
 1. Источник выполняет запрос.
 2. Выполняется проверка параметров запроса на соответствие протоколу ([EC-BadRequest](https://github.com/tamagochy/tamagotchi/wiki/%D0%9E%D0%B1%D1%89%D0%B8%D0%B5-%D0%BE%D1%88%D0%B8%D0%B1%D0%BA%D0%B8#ec-badrequest)).
-3. Выполняется поиск записей в таблице `SCORE`, выбирая первые `N` (N == значение конфигурационного параметра COUNT_TOP_PLAYERS) записей упорядоченных по значению поля `SCORE.VALUE`.
+3. Выполняется поиск записей в таблице `SCORE`, выбирая первые `COUNT_TOP_PLAYERS` (`COUNT_TOP_PLAYERS` - это конфигурационный параметр микросервиса) записей упорядоченных по значению поля `SCORE.VALUE`.
 4. Формируется структура данных `TOP_PLAYERS` с атрибутами и значениями в соответствии с таблицей:
 
 <table>
@@ -60,7 +58,7 @@
 }
 ```
 
-7. Разбирается ответ от сервиса `getUserLogins` МкС Authorization и обогащается структура `TOP_PLAYERS` в соответствии со следующей таблицей:
+7. Разбирается ответ от сервиса `getUserLogins` МкС Authorization и обогащается структура `TOP_PLAYERS` в соответствии со следующей таблицей: 
 <table>
 <tr><th>Название атрибута</th><th>Значение</th></tr>
 <tr><td>ID</td><td>SCORE.USER_ID</td></tr>
@@ -75,11 +73,7 @@
         {
            "login": TOP_PLAYERS.LOGIN
            "score": TOP_PLAYERS.SCORE_VALUE
-        },
-        {
-           "login": TOP_PLAYERS.LOGIN
-           "score": TOP_PLAYERS.SCORE_VALUE
-        },
+        }
         ...
     ]
 }
@@ -91,14 +85,6 @@
 <tr><td>ID</td><td>BIGSERIAL</td><td>PRIMARY KEY</td></tr>
 <tr><td>USER_ID</td><td>BIGSERIAL</td><td>FOREIGN KEY</td></tr>
 <tr><td>VALUE</td><td>INTEGER</td><td>DEFAULT 0</td></tr>
-</table>
-
-## Заполнение таблицы SCORE
-<table>
-<tr><th>Название атрибута</th><th>Значение</th></tr>
-<tr><td>ID</td><td>1</td></tr>
-<tr><td>USER_ID</td><td>1</td></tr>
-<tr><td>VALUE</td><td>100</td></tr>
 </table>
 
 ## Конфигурационные параметры
