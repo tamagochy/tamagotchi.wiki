@@ -141,7 +141,7 @@
 <table>
 <tr><th>Название атрибута</th><th>Тип</th><th>Опции</th></tr>
 <tr><td>ID</td><td>BIGSERIAL</td><td>PRIMARY KEY</td></tr>
-<tr><td>USER_ID</td><td>BIGSERIAL</td><td>FOREIGN KEY</td></tr>
+<tr><td>USER_ID</td><td>BIGSERIAL</td><td>NOT NULL</td></tr>
 <tr><td>VALUE</td><td>INTEGER</td><td>DEFAULT 0</td></tr>
 </table>
 
