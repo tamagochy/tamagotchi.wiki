@@ -58,7 +58,8 @@
 }
 ```
 
-7. Разбирается ответ от сервиса `getUserLogins` МкС Authorization и обогащается структура `TOP_PLAYERS` в соответствии со следующей таблицей: 
+7. Разбирается ответ от сервиса [getUserLogins](https://github.com/tamagochy/tamagotchi/wiki/%D0%9C%D0%BA%D0%A1-Authorization#getuserlogins) МкС Authorization и обогащается структура `TOP_PLAYERS` в соответствии со следующей таблицей: 
+
 <table>
 <tr><th>Название атрибута</th><th>Значение</th></tr>
 <tr><td>ID</td><td>SCORE.USER_ID</td></tr>
