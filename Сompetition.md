@@ -41,20 +41,25 @@
 2. Выполняется проверка параметров запроса на соответствие протоколу ([EC-BadRequest](https://github.com/tamagochy/tamagotchi/wiki/%D0%9E%D0%B1%D1%89%D0%B8%D0%B5-%D0%BE%D1%88%D0%B8%D0%B1%D0%BA%D0%B8#ec-badrequest)).
 3. Выполняется поиск записей в таблице `SCORE`, выбирая первые `N` (N == значение конфигурационного параметра COUNT_TOP_PLAYERS) записей упорядоченных по значению поля `SCORE.VALUE`.
 4. Формируется структура данных `TOP_PLAYERS` с атрибутами и значениями в соответствии с таблицей:
+
 <table>
 <tr><th>Название атрибута</th><th>Значение</th></tr>
 <tr><td>ID</td><td>SCORE.USER_ID</td></tr>
 <tr><td>LOGIN</td><td>null</td></tr>
 <tr><td>SCORE_VALUE</td><td>SCORE.VALUE</td></tr>
 </table>
-5. Формируется массив `TOP_PLAYERS_IDS`, состоящий из значений `TOP_PLAYERS.ID`
+
+5. Формируется массив `TOP_PLAYERS_IDS`, состоящий из значений `TOP_PLAYERS.ID`.
+
 6. Выполняется запрос к методу `getUserLogins` МкС Authorization для получения значений логинов пользователей в соответствии с идентификаторами, содержащимися в массиве `TOP_PLAYERS_IDS`.
 Пример запроса:
+
 ```
 {
     "data": [1, 2, 3, 4, 5, 6, 7, 8, 9, 10]
 }
 ```
+
 7. Используя ответ от сервиса `getUserLogins` МкС Authorization обогащается структура `TOP_PLAYERS` в соответствии со следующей таблицей:
 <table>
 <tr><th>Название атрибута</th><th>Значение</th></tr>
