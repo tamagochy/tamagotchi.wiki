@@ -124,7 +124,10 @@
 <tr><td>USER_ID</td><td>request.jwt.payload.user_id</td></tr>
 <tr><td>VALUE</td><td>0</td></tr>
 </table>
-4. Сценарий завершается
+4. Формируется ответ вызывающей стороне c HTTP status 200:
+{
+    "data": 0
+}
 
 ## Структура таблицы SCORE
 <table>
