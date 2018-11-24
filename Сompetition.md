@@ -50,13 +50,6 @@
 5. Формируется массив `TOP_PLAYERS_IDS`, состоящий из значений `TOP_PLAYERS.ID`.
 
 6. Выполняется запрос к методу [getUserLogins](https://github.com/tamagochy/tamagotchi/wiki/%D0%9C%D0%BA%D0%A1-Authorization#getuserlogins) МкС Authorization для получения значений логинов пользователей в соответствии с идентификаторами, содержащимися в массиве `TOP_PLAYERS_IDS`.
-Пример запроса:
-
-```
-{
-    "data": [1, 2, 3, 4, 5, 6, 7, 8, 9, 10]
-}
-```
 
 7. Разбирается ответ от сервиса [getUserLogins](https://github.com/tamagochy/tamagotchi/wiki/%D0%9C%D0%BA%D0%A1-Authorization#getuserlogins) МкС Authorization и обогащается структура `TOP_PLAYERS` в соответствии со следующей таблицей: 
 
@@ -77,6 +70,32 @@
         }
         ...
     ]
+}
+```
+
+## changeScore
+Назначение: изменение значения счёта пользователя
+
+### Основной сценарий 
+1. Источник выполняет запрос.
+
+Структура запроса:
+<table>
+<tr><th>Название атрибута</th><th>Тип</th><th>Обязательность</th>
+<tr><td>user_id</td><td>Long</td><td>Обязателен</td></tr>
+<tr><td>change_value</td><td>Integer</td><td>Обязателен</td></tr>
+</table>
+
+2. Выполняется проверка параметров запроса на соответствие протоколу ([EC-BadRequest](https://github.com/tamagochy/tamagotchi/wiki/%D0%9E%D0%B1%D1%89%D0%B8%D0%B5-%D0%BE%D1%88%D0%B8%D0%B1%D0%BA%D0%B8#ec-badrequest)).
+3. Выполняется поиск счёта пользователя в таблице `SCORE`, где `SCORE.USER_ID == request.body/user_id`. Если счёт не найден ([EC-Validation](https://github.com/tamagochy/tamagotchi/wiki/%D0%9E%D0%B1%D1%89%D0%B8%D0%B5-%D0%BE%D1%88%D0%B8%D0%B1%D0%BA%D0%B8#ec-validation)) с кодом `business.ScoreNotFound`
+4. Выполняется изменение значение атрибута `SCORE.VALUE` путём прибавления к нему значения переданного в запросе `request.body/change_value`.
+5. Выполняется сохранение применённых изменений значений таблицы `SCORE`.
+6. Формируется ответ вызывающей стороне c HTTP status 200.
+```
+{
+    data: {
+            "succeed": true
+    }
 }
 ```
 
