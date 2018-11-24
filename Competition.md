@@ -20,7 +20,7 @@
 ### Основной сценарий 
 1. Источник выполняет запрос.
 2. Выполняется проверка параметров запроса на соответствие протоколу ([EC-BadRequest](https://github.com/tamagochy/tamagotchi/wiki/%D0%9E%D0%B1%D1%89%D0%B8%D0%B5-%D0%BE%D1%88%D0%B8%D0%B1%D0%BA%D0%B8#ec-badrequest)).
-3. Выполняется поиск значения счёта пользователя `SCORE.VALUE` в таблице `SCORE`, где `SCORE.USER_ID == jwt.payload.user_id` (Проверка не выполняется: [EC-BadRequest](https://github.com/tamagochy/tamagotchi/wiki/%D0%9E%D0%B1%D1%89%D0%B8%D0%B5-%D0%BE%D1%88%D0%B8%D0%B1%D0%BA%D0%B8#ec-badrequest))
+3. Выполняется поиск значения счёта пользователя `SCORE.VALUE` в таблице `SCORE`, где `SCORE.USER_ID == jwt.payload.user_id`. Если счёт найден не был, тогда [AC-1](https://github.com/tamagochy/tamagotchi/wiki/Competition/#ac-1)
 
 > jwt.payload.user_id - это параметр jwt-токена, передаваемом в заголовке запроса.
 
@@ -73,28 +73,6 @@
 }
 ```
 
-## createScore
-Назначение: создание счёта пользователя. Счёт создаётся при регистрации пользователя в системе
-
-### Основной сценарий 
-1. Источник выполняет запрос.
-2. Выполняется проверка параметров запроса на соответствие протоколу ([EC-BadRequest](https://github.com/tamagochy/tamagotchi/wiki/%D0%9E%D0%B1%D1%89%D0%B8%D0%B5-%D0%BE%D1%88%D0%B8%D0%B1%D0%BA%D0%B8#ec-badrequest)).
-3. Создаётся сущность `score`([EC-Exception](https://github.com/tamagochy/tamagotchi/wiki/%D0%9E%D0%B1%D1%89%D0%B8%D0%B5-%D0%BE%D1%88%D0%B8%D0%B1%D0%BA%D0%B8#ec-exception)):
-<table>
-<tr><th>Название атрибута</th><th>Значение</th></tr>
-<tr><td>USER_ID</td><td>request.jwt.payload.user_id</td></tr>
-<tr><td>VALUE</td><td>0</td></tr>
-</table>
-4. Формируется ответ вызывающей стороне c HTTP status 201:
-
-```
-{
-    "data": {
-            "succeed": true
-    }
-}
-```
-
 ## changeScore
 Назначение: изменение значения счёта пользователя
 
@@ -136,6 +114,17 @@
     }
 }
 ```
+## AC-1. Создание счёта пользователя. 
+Счёт создаётся при первом запросе пользователем своего счёта
+
+### Основной сценарий 
+1. Создаётся сущность `score` в таблице `SCORE`([EC-Exception](https://github.com/tamagochy/tamagotchi/wiki/%D0%9E%D0%B1%D1%89%D0%B8%D0%B5-%D0%BE%D1%88%D0%B8%D0%B1%D0%BA%D0%B8#ec-exception)):
+<table>
+<tr><th>Название атрибута</th><th>Значение</th></tr>
+<tr><td>USER_ID</td><td>request.jwt.payload.user_id</td></tr>
+<tr><td>VALUE</td><td>0</td></tr>
+</table>
+4. Сценарий завершается
 
 ## Структура таблицы SCORE
 <table>
