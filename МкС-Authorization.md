@@ -188,6 +188,27 @@
     }
 }
 ```
+## getUserLogins
+Назначение: получение списка логинов пользователей на основе списка идентификаторов
+
+### Основной сценарий 
+1. Источник выполняет запрос.
+2. Выполняется проверка параметра запроса на соответствие протоколу ([EC-BadRequest](https://github.com/tamagochy/tamagotchi/wiki/%D0%9E%D0%B1%D1%89%D0%B8%D0%B5-%D0%BE%D1%88%D0%B8%D0%B1%D0%BA%D0%B8#ec-badrequest)).
+3. Выполняется валидация переданных значений в соответствии со следующими правилами ([EC-Validation](https://github.com/tamagochy/tamagotchi/wiki/%D0%9E%D0%B1%D1%89%D0%B8%D0%B5-%D0%BE%D1%88%D0%B8%D0%B1%D0%BA%D0%B8#ec-validation)):
+4. Выполняется выборка записей из таблицы `USERS`, где `USERS.ID IN request.body.ids`.
+5. Формируется структура ключ-значение `USER_LOGINS`, где ключ `USERS.ID`, а значение - это соответствующий ключу `USERS.LOGIN`
+6. Формируется ответ вызывающей стороне c HTTP status 200 на основе структуры `USER_LOGINS`.
+```
+{
+    data: [
+       {
+          "user_id": USERS.ID,
+          "user_login": USERS.LOGIN
+       },
+       ...
+    ]
+}
+```
 
 ## Проверка эквивалентности паролей
 1. Выполняется проверка, что пароли совпадают (Проверка не выполняется ([EC-Business](https://github.com/tamagochy/tamagotchi/wiki/%D0%9E%D0%B1%D1%89%D0%B8%D0%B5-%D0%BE%D1%88%D0%B8%D0%B1%D0%BA%D0%B8#ec-business))):
