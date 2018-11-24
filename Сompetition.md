@@ -64,7 +64,7 @@
 <table>
 <tr><th>Название атрибута</th><th>Значение</th></tr>
 <tr><td>ID</td><td>SCORE.USER_ID</td></tr>
-<tr><td>LOGIN</td><td>`getUserLogins.response.user_login`, где `getUserLogins.response.user_id == SCORE.USER_ID`</td></tr>
+<tr><td>LOGIN</td><td>getUserLogins.response.user_login, где getUserLogins.response.user_id == SCORE.USER_ID</td></tr>
 <tr><td>SCORE_VALUE</td><td>SCORE.VALUE</td></tr>
 </table>
 
