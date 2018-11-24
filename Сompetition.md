@@ -2,7 +2,7 @@
 
 <table>
 <tr><th>Параметр</th><th>Описание</th></tr>
-<tr><td>Техническое название сервиса</td><td>Authorization</td></tr>
+<tr><td>Техническое название сервиса</td><td>Сompetition</td></tr>
 <tr><td>Назначение сервиса</td><td>Микросервис, реализующий работу с игровым счётом пользователя</td></tr>
 <tr><td>Транспортный протокол</td><td>HTTP</td></tr>
 <tr><td>Тип сервиса</td><td>REST</td></tr>
@@ -20,7 +20,7 @@
 ### Основной сценарий 
 1. Источник выполняет запрос.
 2. Выполняется проверка параметров запроса на соответствие протоколу ([EC-BadRequest](https://github.com/tamagochy/tamagotchi/wiki/%D0%9E%D0%B1%D1%89%D0%B8%D0%B5-%D0%BE%D1%88%D0%B8%D0%B1%D0%BA%D0%B8#ec-badrequest)).
-3. Выполняется поиск значения счёта пользователя `SCORE.VALUE` в таблице `SCORE`, где `SCORE.USER_ID == jwt.payload.user_id` (Проверка не выполняется: [EC-Business](https://github.com/tamagochy/tamagotchi/wiki/%D0%9E%D0%B1%D1%89%D0%B8%D0%B5-%D0%BE%D1%88%D0%B8%D0%B1%D0%BA%D0%B8#ec-business) с code = business.UserNotFound))
+3. Выполняется поиск значения счёта пользователя `SCORE.VALUE` в таблице `SCORE`, где `SCORE.USER_ID == jwt.payload.user_id` (Проверка не выполняется: [EC-BadRequest](https://github.com/tamagochy/tamagotchi/wiki/%D0%9E%D0%B1%D1%89%D0%B8%D0%B5-%D0%BE%D1%88%D0%B8%D0%B1%D0%BA%D0%B8#ec-badrequest))
 
 > jwt.payload.user_id - это параметр jwt-токена, передаваемом в заголовке запроса.
 
