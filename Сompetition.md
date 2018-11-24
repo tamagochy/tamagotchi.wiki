@@ -60,7 +60,7 @@
 }
 ```
 
-7. Используя ответ от сервиса `getUserLogins` МкС Authorization обогащается структура `TOP_PLAYERS` в соответствии со следующей таблицей:
+7. Разбирается ответ от сервиса `getUserLogins` МкС Authorization и обогащается структура `TOP_PLAYERS` в соответствии со следующей таблицей:
 <table>
 <tr><th>Название атрибута</th><th>Значение</th></tr>
 <tr><td>ID</td><td>SCORE.USER_ID</td></tr>
@@ -68,7 +68,7 @@
 <tr><td>SCORE_VALUE</td><td>SCORE.VALUE</td></tr>
 </table>
 
-8. Формируется ответ вызывающей стороне c HTTP status 200:
+8. Формируется ответ вызывающей стороне c HTTP status 200 на основе структуры `TOP_PLAYERS`:
 ```
 {
     "data": [
