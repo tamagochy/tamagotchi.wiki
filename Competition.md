@@ -86,6 +86,7 @@
 <tr><td>VALUE</td><td>0</td></tr>
 </table>
 4. Формируется ответ вызывающей стороне c HTTP status 201:
+
 ```
 {
     "data": {
@@ -103,15 +104,31 @@
 Структура запроса:
 <table>
 <tr><th>Название атрибута</th><th>Тип</th><th>Обязательность</th>
-<tr><td>user_id</td><td>Long</td><td>Обязателен</td></tr>
-<tr><td>room</td><td>Integer</td><td>Обязателен</td></tr>
+<tr><td>userId</td><td>Long</td><td>Обязателен</td></tr>
+<tr><td>actionCode</td><td>String</td><td>Обязателен</td></tr>
+<tr><td>roomCode</td><td>String</td><td>Обязателен</td></tr>
+<tr><td>deseaseCode</td><String>Integer</td><td>Не обязателен</td></tr>
+<tr><td>time</td><td>DateTime</td><td>Обязателен</td></tr>
 </table>
 
 2. Выполняется проверка параметров запроса на соответствие протоколу ([EC-BadRequest](https://github.com/tamagochy/tamagotchi/wiki/%D0%9E%D0%B1%D1%89%D0%B8%D0%B5-%D0%BE%D1%88%D0%B8%D0%B1%D0%BA%D0%B8#ec-badrequest)).
-3. Выполняется поиск счёта пользователя в таблице `SCORE`, где `SCORE.USER_ID == request.body/user_id`. Если счёт не найден ([EC-Validation](https://github.com/tamagochy/tamagotchi/wiki/%D0%9E%D0%B1%D1%89%D0%B8%D0%B5-%D0%BE%D1%88%D0%B8%D0%B1%D0%BA%D0%B8#ec-validation)) с кодом `business.ScoreNotFound`
-4. Выполняется изменение значение атрибута `SCORE.VALUE` путём прибавления к нему значения переданного в запросе `request.body/change_value`.
-5. Выполняется сохранение применённых изменений значений таблицы `SCORE`.
-6. Формируется ответ вызывающей стороне c HTTP status 200.
+3. Выполняется поиск записи в таблице `EVENTS` по данным, содержащимся в теле запроса, где:
+
+`request.body/actionCode == EVENTS.ACTION_CODE`
+
+`request.body/roomCode == EVENTS.ROOM_CODE`
+
+Если в запросе присутствует `request.body/deseaseCode`, тогда:
+`request.body/deseaseCode == EVENTS.DESEASE_CODE`
+
+`request.body/deseaseCode BETWEEN EVENTS.START AND EVENTS.FINISH`.
+Если событие не найдено ([EC-Validation](https://github.com/tamagochy/tamagotchi/wiki/%D0%9E%D0%B1%D1%89%D0%B8%D0%B5-%D0%BE%D1%88%D0%B8%D0%B1%D0%BA%D0%B8#ec-validation)) с кодом `business.EventNotFound`
+
+4. Выполняется поиск счёта пользователя в таблице `SCORE`, где `SCORE.USER_ID == request.body/userId`. 
+Если счёт не найден ([EC-Validation](https://github.com/tamagochy/tamagotchi/wiki/%D0%9E%D0%B1%D1%89%D0%B8%D0%B5-%D0%BE%D1%88%D0%B8%D0%B1%D0%BA%D0%B8#ec-validation)) с кодом `business.ScoreNotFound`
+5. Выполняется изменение значение атрибута `SCORE.VALUE` путём прибавления к нему значения `EVENTS.VALUE`, найденного в результате обработки запроса.
+6. Выполняется сохранение применённых изменений значений таблицы `SCORE`.
+7. Формируется ответ вызывающей стороне c HTTP status 200.
 ```
 {
     "data": {
@@ -127,6 +144,19 @@
 <tr><td>USER_ID</td><td>BIGSERIAL</td><td>FOREIGN KEY</td></tr>
 <tr><td>VALUE</td><td>INTEGER</td><td>DEFAULT 0</td></tr>
 </table>
+
+## Структура таблицы EVENTS
+<table>
+<tr><th>Название атрибута</th><th>Тип</th><th>Опции</th></tr>
+<tr><td>ID</td><td>BIGSERIAL</td><td>PRIMARY KEY</td></tr>
+<tr><td>ACTION_CODE</td><td>VARCHAR(255)</td><td>NOT NULL</td></tr>
+<tr><td>ROOM_CODE</td><td>VARCHAR(255)</td><td>NOT NULL</td></tr>
+<tr><td>DESEASE_CODE</td><td>VARCHAR(255)</td><td>NULL</td></tr>
+<tr><td>START</td><td>DATETIME</td><td>NOT NULL</td></tr>
+<tr><td>FINISH</td><td>DATETIME</td><td>NOT NULL</td></tr>
+<tr><td>VALUE</td><td>INTEGER</td><td>NOT NULL</td></tr>
+</table>
+
 
 ## Конфигурационные параметры
 <table>
