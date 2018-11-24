@@ -49,7 +49,7 @@
 
 5. Формируется массив `TOP_PLAYERS_IDS`, состоящий из значений `TOP_PLAYERS.ID`.
 
-6. Выполняется запрос к методу `getUserLogins` МкС Authorization для получения значений логинов пользователей в соответствии с идентификаторами, содержащимися в массиве `TOP_PLAYERS_IDS`.
+6. Выполняется запрос к методу [getUserLogins](https://github.com/tamagochy/tamagotchi/wiki/%D0%9C%D0%BA%D0%A1-Authorization#getuserlogins) МкС Authorization для получения значений логинов пользователей в соответствии с идентификаторами, содержащимися в массиве `TOP_PLAYERS_IDS`.
 Пример запроса:
 
 ```
