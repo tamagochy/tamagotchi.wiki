@@ -196,9 +196,7 @@
 Пример запроса:
 
 ```
-{
     [1, 2, 3, 4, 5, 6, 7, 8, 9, 10]
-}
 ```
 
 2. Выполняется проверка запроса на соответствие протоколу ([EC-BadRequest](https://github.com/tamagochy/tamagotchi/wiki/%D0%9E%D0%B1%D1%89%D0%B8%D0%B5-%D0%BE%D1%88%D0%B8%D0%B1%D0%BA%D0%B8#ec-badrequest)).
@@ -206,12 +204,11 @@
 
 <table>
 <tr><th>Параметр</th><th>Описание проверки</th><th>Код ошибки</th></tr>
-<tr><td>userIdentityData</td><td>Массив пуст</td><td>validation.Missing</td></tr>
+<tr><td>request.body</td><td>Массив содержит хотя бы один элемент</td><td>validation.Incorrect</td></tr>
 </table>
 
 4. Выполняется выборка записей из таблицы `USERS`, где `USERS.ID IN request.body`.
-5. Формируется структура ключ-значение `USER_LOGINS`, где ключ `USERS.ID`, а значение - это соответствующий ключу `USERS.LOGIN`
-6. Формируется ответ вызывающей стороне c HTTP status 200 на основе структуры `USER_LOGINS`.
+5. Формируется ответ вызывающей стороне c HTTP status 200 с элементами следующего вида:
 ```
 {
     data: [
