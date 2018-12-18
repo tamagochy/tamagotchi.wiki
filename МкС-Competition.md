@@ -51,7 +51,7 @@
 
 6. Выполняется запрос к методу [getUserLogins](https://github.com/tamagochy/tamagotchi/wiki/%D0%9C%D0%BA%D0%A1-Authorization#getuserlogins) МкС Authorization для получения значений логинов пользователей в соответствии с идентификаторами, содержащимися в массиве `TOP_PLAYERS_IDS`.
 
-7. Разбирается ответ от сервиса [getUserLogins](https://github.com/tamagochy/tamagotchi/wiki/%D0%9C%D0%BA%D0%A1-Authorization#getuserlogins) МкС Authorization и обогащается структура `TOP_PLAYERS` в соответствии со следующей таблицей: 
+7. Разбирается ответ от сервиса [getUserLogins](https://github.com/tamagochy/tamagotchi/wiki/%D0%9C%D0%BA%D0%A1-Authorization#getuserlogins) МкС Authorization и обогащается структура `TOP_PLAYERS` в соответствии со следующей таблицей (Не успешная проверка ([EC-Exception](https://github.com/tamagochy/tamagotchi/wiki/%D0%9E%D0%B1%D1%89%D0%B8%D0%B5-%D0%BE%D1%88%D0%B8%D0%B1%D0%BA%D0%B8#ec-exception))): 
 
 <table>
 <tr><th>Название атрибута</th><th>Значение</th></tr>
